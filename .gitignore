@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+output/mock/
+docs/_update.json
+.streamlit/secrets.toml
