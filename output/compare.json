@@ -1,0 +1,182 @@
+[
+ {
+  "input": "A",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 284141,
+   "걸린 시간(초)": 75.9,
+   "도구 호출": 16,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 23,
+   "질문끼리 겹친 조항 수": 2
+  },
+  "team_file": "output/runs/20261230-142420-793970-A-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 161829,
+   "걸린 시간(초)": 71.4,
+   "도구 호출": 10,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 10,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-142532-162480-A-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "A",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 327609,
+   "걸린 시간(초)": 65.9,
+   "도구 호출": 16,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 19,
+   "질문끼리 겹친 조항 수": 3
+  },
+  "team_file": "output/runs/20261230-142638-042146-A-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 175916,
+   "걸린 시간(초)": 77.4,
+   "도구 호출": 11,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 13,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-142755-454520-A-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "B",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 331806,
+   "걸린 시간(초)": 62.0,
+   "도구 호출": 16,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 31,
+   "질문끼리 겹친 조항 수": 2
+  },
+  "team_file": "output/runs/20261230-142857-507113-B-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 211792,
+   "걸린 시간(초)": 77.2,
+   "도구 호출": 15,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 15,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-143014-703244-B-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "B",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 304470,
+   "걸린 시간(초)": 63.9,
+   "도구 호출": 16,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 29,
+   "질문끼리 겹친 조항 수": 2
+  },
+  "team_file": "output/runs/20261230-143118-596119-B-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 207314,
+   "걸린 시간(초)": 82.8,
+   "도구 호출": 14,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 17,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-143241-385014-B-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "C",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 84176,
+   "걸린 시간(초)": 49.5,
+   "도구 호출": 4,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 6,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-143551-189424-C-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 29739,
+   "걸린 시간(초)": 25.2,
+   "도구 호출": 2,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 4,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-143616-383359-C-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "C",
+  "models": {
+   "LEAD_MODEL": "claude-opus-5-6",
+   "WORKER_MODEL": "claude-opus-5-6",
+   "SINGLE_MODEL": "claude-opus-5-6"
+  },
+  "team": {
+   "토큰 합계": 72924,
+   "걸린 시간(초)": 49.1,
+   "도구 호출": 4,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 6,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-144418-838676-C-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 29416,
+   "걸린 시간(초)": 22.9,
+   "도구 호출": 2,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 4,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-144441-705317-C-single.md",
+  "single_error": ""
+ }
+]

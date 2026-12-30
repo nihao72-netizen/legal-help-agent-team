@@ -17,7 +17,7 @@ def plan(state: TeamState) -> dict:
     with Meter() as m:
         p = lead().with_structured_output(T.Plan).invoke(
             [{"role": "system", "content": T.plan_prompt()},
-             {"role": "user", "content": f"{inp['text']}\n\n상한: {inp.get('params', {})}"}], config=m.config)
+             {"role": "user", "content": request(inp)}], config=m.config)
     tasks = [t.model_dump() for t in p.tasks][:CFG.MAX_TASKS]   # 모델이 많이 만들어도 코드가 자른다
     return {"tasks": tasks, "todo": list(range(len(tasks))), "attempt": 1, "usage": [m.row("기획")],
             "log": [f"1. 기획: 과제 {len(tasks)}개"] + [f"     {i}. {t['title']}" for i, t in enumerate(tasks)]}
@@ -33,6 +33,11 @@ def assign(state: TeamState):
         "others": [t for j, t in enumerate(titles) if j != i], "attempt": state["attempt"],
         "feedback": state["problems"].get(i, []), "previous": done[i]["result"] if i in done else {},
     }) for i in state["todo"]]
+
+
+def request(inp: dict) -> str:
+    """코디네이터와 단일 에이전트가 똑같이 받는 글. 상한 값이 없으면 빈 줄을 보내지 않는다."""
+    return inp["text"] + (f"\n\n상한: {inp['params']}" if inp.get("params") else "")
 
 
 # ── 2. 워커 ──────────────────────────────────────────────
