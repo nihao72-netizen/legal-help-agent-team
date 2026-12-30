@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T15:51:45+09:00",
+    "updated_at": "2026-12-30T15:52:55+09:00",
     "last_added": [
-      "N056"
+      "N057"
     ]
   },
   "project": {
@@ -709,7 +709,7 @@
         {
           "id": "P7-2",
           "text": "제출 전 검사가 통과했다",
-          "done": false,
+          "done": true,
           "auto": "test"
         },
         {
@@ -914,13 +914,13 @@
       "path": "REPORT.md",
       "role": "제출할 보고서",
       "phase": "P7",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "path": "tests/test_phase7.py",
       "role": "제출 전 검사",
       "phase": "P7",
-      "status": "in_progress"
+      "status": "done"
     }
   ],
   "changelog": [
@@ -1441,6 +1441,16 @@
       "limitations": "다시 맡은 뒤에도 도구에서 받은 적 없는 주소가 남아 결과물의 '해결하지 못한 문제'에 적혔다. 사용자가 직접 돌린 실행과 같은 질문이다. 비교에는 넣지 않는다.",
       "id": "T028",
       "timestamp": "2026-12-30T15:43:35+09:00"
+    },
+    {
+      "phase": "P7",
+      "command": "python -m unittest tests.test_phase7",
+      "mode": "check",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "빠진 것이 없는지만 확인했다. 내용이 좋은지는 사람이 판단한다.",
+      "id": "T029",
+      "timestamp": "2026-12-30T15:51:47+09:00"
     }
   ],
   "notes": [
@@ -1835,6 +1845,13 @@
       "reason": "사용자의 말: \"그래, 그러면 팀이 낫네.\" 두 실행의 차이를 정리한 표를 보고 헷갈린다고 하여 음성 비서가 팀 쪽 의견을 먼저 말했고, 사용자가 동의함",
       "id": "N056",
       "timestamp": "2026-12-30T15:51:45+09:00"
+    },
+    {
+      "phase": "P7",
+      "choice": "커밋의 이메일을 가림용 주소로 바꾼 뒤 공개 저장소 legal-help-agent-team으로 올림",
+      "reason": "파일 목록을 보고 사용자가 승인함. 사용자의 말: \"그래, 올려줘.\"",
+      "id": "N057",
+      "timestamp": "2026-12-30T15:52:55+09:00"
     }
   ],
   "learning_log": [
