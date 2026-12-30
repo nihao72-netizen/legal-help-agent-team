@@ -78,7 +78,7 @@ def worker(state: dict) -> dict:
     message = T.worker_input(state)
     if state["feedback"]:
         message += (f"\n\n[다시 맡은 이유]\n- " + "\n- ".join(state["feedback"]) +
-                    f"\n\n[앞서 낸 결과]\n{state['previous'] or '없음'}\n문제가 된 부분만 고친다.")
+                    f"\n\n[앞서 낸 결과]\n{state['previous'] or '없음'}\n문제가 된 부분만 고치고, 나머지는 그대로 둔 채 결과 전체를 다시 낸다. 고친 부분만 내면 앞의 내용이 사라진다.")
     # 워커 한 명이 실패해도 멈추지 않는다. 오류는 이 워커의 기록에만 남고 다른 워커의 결과는 그대로 산다
     out, error = {"result": None, "calls": {}, "tool_log": [], "seen": []}, ""
     with Meter() as m:
