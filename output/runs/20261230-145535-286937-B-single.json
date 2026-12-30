@@ -1,0 +1,489 @@
+{
+ "kind": "single",
+ "mock": false,
+ "seconds": 101.0,
+ "config": {
+  "LEAD_MODEL": "claude-opus-5-6",
+  "WORKER_MODEL": "claude-opus-5-6",
+  "SINGLE_MODEL": "claude-opus-5-6",
+  "MAX_TASKS": 4,
+  "TOOL_BUDGET": 4,
+  "REST_BUDGET": 8,
+  "MAX_RETRIES": 1,
+  "SEARCH_RESULTS": 5
+ },
+ "input": {
+  "id": "B",
+  "title": "임금 체불",
+  "text": "직원 8명인 회사에서 1년 6개월 동안 일했습니다. 회사가 돈이 없다며 두 달 동안 월급을 주지 않아서 한 달 전에 그만두었습니다. 밀린 월급과 퇴직금을 아직 받지 못했습니다. 어떻게 해야 하고, 누구를 찾아가야 하나요?",
+  "params": {},
+  "human_split": [
+   "임금 체불로 그만둬도 실업급여를 받을 수 있는지",
+   "고용노동부를 통해 밀린 임금과 퇴직금을 받는 방법"
+  ],
+  "small": false
+ },
+ "results": [
+  {
+   "question": "회사가 돈이 없다고 해도 밀린 월급과 퇴직금을 받을 권리가 있나요? 무엇까지 청구할 수 있나요?",
+   "expert": "노무사",
+   "answer": "네, 회사 사정이 어렵다는 이유만으로 줄 의무가 없어지지 않습니다. 1년 넘게 일했으므로 주 15시간 이상 근무했다면 퇴직금도 받을 수 있고, 1년 6개월이면 대략 45일분의 평균임금이 기준입니다. 퇴직 후 14일이 지나면 원칙적으로 연 20%의 지연이자가 붙습니다. 직원이 5명 이상인 회사이므로 쓰지 못한 연차가 있다면 그 수당도 함께 확인하세요.",
+   "laws": [
+    {
+     "name": "근로기준법",
+     "article": "제36조",
+     "gist": "회사는 직원이 그만두면 14일 안에 월급 등 줄 돈을 모두 주어야 합니다. 특별한 사정이 있을 때 서로 합의해야만 날짜를 미룰 수 있습니다.",
+     "url": "https://lawplayer.com/kr/article/001872/003600"
+    },
+    {
+     "name": "근로기준법",
+     "article": "제37조 (시행령 제17조)",
+     "gist": "기한까지 주지 않은 월급과 퇴직금에는 다음 날부터 연 20%의 지연이자가 붙습니다. 회사가 회생·파산 절차에 들어간 경우 등에는 이자가 붙지 않는 기간이 있을 수 있습니다.",
+     "url": "https://policylaw.kr/wage-arrears"
+    },
+    {
+     "name": "근로자퇴직급여 보장법",
+     "article": "제4조, 제8조, 제11조",
+     "gist": "1년 이상, 주 15시간 이상 일했다면 1년마다 30일분 이상의 평균임금을 퇴직금으로 받습니다. 회사에 퇴직금 규정이 없어도 마찬가지입니다.",
+     "url": "https://korea.legal/wiki/%ED%87%B4%EC%A7%81%EA%B8%88-%EC%B2%AD%EA%B5%AC"
+    },
+    {
+     "name": "근로자퇴직급여 보장법",
+     "article": "제9조",
+     "gist": "퇴직금도 14일 안에 주어야 합니다. 원칙적으로 본인 이름의 개인형퇴직연금(IRP) 계좌로 받습니다.",
+     "url": "https://lawplayer.com/kr/act/009883"
+    },
+    {
+     "name": "근로기준법",
+     "article": "제60조",
+     "gist": "직원 5명 이상인 회사에서 1년간 80% 이상 출근하면 15일의 유급휴가가 생깁니다. 1년이 안 된 기간에는 한 달 개근마다 1일이 생기며, 못 쓴 휴가는 퇴직할 때 수당으로 청구할 수 있습니다.",
+     "url": "https://torusdraft.co.kr/%ED%87%B4%EC%82%AC-%ED%9B%84-%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%EC%9D%80-%EA%BC%AD-%EB%B0%9B%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-2026%EB%85%84-%EC%B5%9C%EC%8B%A0-%EA%B8%B0%EC%A4%80"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "대법원 2005도9230 판결입니다. 회사가 어려워졌지만 갚으려는 노력도, 구체적인 지급 계획도, 직원과의 성실한 협의도 없었던 사장의 '어쩔 수 없었다'는 주장을 받아들이지 않았습니다. 회사가 돈이 없다고 말하는 점이 비슷합니다. 다만 사장의 형사책임을 다룬 사건이고, 권고사직이 있었다는 점은 다릅니다.",
+     "url": "https://www.nodong.kr/case/403719"
+    },
+    {
+     "summary": "대법원 2001도204 판결입니다. 불황만을 이유로 월급을 안 주는 것은 허용되지 않지만, 최선을 다했는데도 도저히 줄 수 없었다면 사장이 처벌을 피할 수도 있다고 했습니다. 회사의 노력 정도에 따라 처벌 여부가 달라질 수 있다는 뜻이며, 밀린 돈을 줄 의무가 없어진다고 한 판결은 아닙니다.",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=80345"
+    }
+   ],
+   "prepare": [
+    "근로계약서, 급여명세서, 월급 통장 거래내역",
+    "입사일과 퇴사일을 보여 주는 자료(사직서, 4대보험 가입 내역 등)",
+    "출퇴근 기록, 업무 메시지 등 실제로 일한 증거",
+    "밀린 달과 금액, 남은 연차 일수를 적은 표",
+    "사장이 '돈이 없다', '나중에 주겠다'고 한 문자나 녹음",
+    "퇴직금을 받을 개인형퇴직연금(IRP) 계좌"
+   ],
+   "missing": "월급 액수, 근무시간, 연차 사용 내역을 몰라 금액은 계산하지 못했습니다. 월급이 밀린 기간이 퇴직금 계산에 어떻게 반영되는지, 퇴직연금에 가입된 회사인지도 노무사에게 확인하세요."
+  },
+  {
+   "question": "어디에 어떻게 신고하고, 회사가 합의하자고 하면 무엇을 조심해야 하나요?",
+   "expert": "노무사 (고용노동부 1350에 문의하고 직접 신고하는 것도 가능)",
+   "answer": "고용노동부 노동포털이나 회사 주소지를 맡는 지방고용노동청에 '임금체불 진정'을 내면 됩니다. 감독관이 조사해 밀린 돈이 확인되면 '체불 임금등·사업주 확인서'를 받을 수 있고, 이 서류가 대지급금과 무료 소송 지원에 쓰입니다. 처벌을 원하지 않는다는 뜻을 한 번 밝히면 되돌리기 어려우니, 돈이 실제로 들어온 뒤에 결정하는 것이 안전합니다.",
+   "laws": [
+    {
+     "name": "근로기준법",
+     "article": "제107조 (개정 전 제109조)",
+     "gist": "퇴직 후 14일 안에 월급을 주지 않은 사장은 5년 이하 징역이나 5천만 원 이하 벌금을 받을 수 있습니다. 다만 원칙적으로 직원이 처벌을 원하지 않는다고 하면 재판에 넘길 수 없습니다.",
+     "url": "https://company.alpscloud.co.kr/guide-wage-arrears.html"
+    },
+    {
+     "name": "형사소송법",
+     "article": "제232조 제3항",
+     "gist": "처벌을 원하지 않는다는 뜻은 1심 판결 전까지 밝힐 수 있습니다. 한 번 밝히면 다시 처벌해 달라고 할 수 없습니다.",
+     "url": "https://hwaon.com/news/%EC%9E%84%EA%B8%88%EC%B2%B4%EB%B6%88-%EC%B2%98%EB%B2%8C-5%EB%85%84-%EC%9D%B4%ED%95%98-%EC%A7%95%EC%97%AD%EC%9C%BC%EB%A1%9C-%EC%83%81%ED%96%A5-%ED%87%B4%EC%A7%81%EA%B8%88-9%EC%9B%94"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "퇴직금을 받고 진정을 취하하면서 처벌을 원하지 않는다고 밝힌 사람이, 나중에 야간수당과 연차수당으로 다시 진정을 냈지만 노동청이 사건을 끝낸 상담 사례입니다. 퇴직 후 돈을 못 받은 점이 비슷합니다. 이 사례는 5인 미만인지 다툼이 있었다는 점이 다르며, 받을 돈을 처음부터 빠짐없이 적어야 한다는 교훈을 줍니다.",
+     "url": "https://www.dgworkhero.org/news/articleView.html?idxno=10591"
+    },
+    {
+     "summary": "대법원 2023도188 판결입니다. 직원과 합의해 퇴직금 주는 날을 미뤘더라도, 미룬 날까지 주지 않으면 죄가 된다고 했습니다. 퇴직금을 못 받은 점이 비슷하고, 이 사건은 퇴직할 때 날짜를 미루기로 합의했다는 점이 다릅니다.",
+     "url": "https://www.kimchang.com/ko/insights/detail.kc?sch_section=4&idx=27855"
+    },
+    {
+     "summary": "대법원 2018다21821 판결을 소개한 글입니다. 이미 퇴직한 사람이 퇴직금을 포기하기로 한 약속은 효력이 있을 수 있다고 했습니다. 질문하신 분도 이미 퇴직했으므로 '더 이상 청구하지 않는다'는 합의서에 서명하면 못 받을 위험이 있습니다. 아직 서명한 서류가 없다면 이 사건과 다릅니다.",
+     "url": "https://domolaw.co.kr/legal-guide/a6deb317-c21d-4c6b-ba29-828a94a2cbaf"
+    }
+   ],
+   "prepare": [
+    "회사 이름, 주소, 대표자 이름과 연락처, 사업자등록번호(아는 만큼)",
+    "밀린 월급, 퇴직금, 연차수당, 지연이자를 모두 적은 목록",
+    "대지급금까지 생각하면 퇴직한 다음 날부터 1년 안에 진정을 내야 합니다",
+    "회사가 내민 합의서는 서명 전에 노무사에게 보여 주기",
+    "나누어 받기로 하면 날짜와 금액을 글로 남기고, 전액을 받은 뒤에 취하 여부 정하기"
+   ],
+   "missing": "처벌 수위는 최근 높아졌습니다. 자료에 따르면 퇴직금은 2026년 9월 18일, 월급은 10월 8일부터 새 기준이 적용되며, 그전에 지급기한이 지난 돈은 예전 기준(3년 이하 징역 또는 3천만 원 이하 벌금)을 따릅니다. 정확한 퇴사일을 몰라 어느 쪽인지는 확인하지 못했습니다."
+  },
+  {
+   "question": "회사에 정말 돈이 없다면 나라에서 먼저 받을 수 있는 돈이 있나요?",
+   "expert": "노무사 (신청은 근로복지공단 1588-0075)",
+   "answer": "'간이대지급금'은 회사가 망하지 않았어도 나라가 밀린 돈의 일부를 먼저 주는 제도입니다. 마지막 3개월분 월급은 700만 원, 퇴직금도 700만 원까지이고 둘을 합쳐 최대 1,000만 원입니다. 회사가 퇴직일까지 6개월 이상 사업을 했어야 하는 등 조건이 있어 심사를 받아야 합니다. 당장 생활비가 급하면 낮은 이자로 빌리는 '체불근로자 생계비 융자'도 있지만, 이것은 갚아야 하는 돈입니다.",
+   "laws": [
+    {
+     "name": "임금채권보장법",
+     "article": "제7조",
+     "gist": "회사가 월급과 퇴직금을 주지 못하면 나라가 대신 줄 수 있습니다. 노동청의 확인서나 법원 판결 등으로 밀린 돈이 확인되어야 합니다.",
+     "url": "https://korea.legal/wiki/%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%8B%A0%EC%B2%AD"
+    },
+    {
+     "name": "임금채권보장법 시행령",
+     "article": "제7조, 제8조, 제9조",
+     "gist": "퇴직한 다음 날부터 진정은 1년 안에, 소송은 2년 안에 내야 합니다. 그 뒤 확인서는 처음 발급된 날부터 6개월, 판결은 1년 안에 공단에 돈을 청구해야 합니다.",
+     "url": "https://saryemadang.com/guides/unpaid-wages-labor-office-complaint"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "월급과 퇴직금 약 632만 원을 못 받은 외국인 근로자가 2023년 11월 24일에 확인서를 받았지만, 6개월이 지난 2024년 7월 3일에 신청해 간이대지급금을 받지 못했습니다. 이후 법률구조공단의 도움으로 소송을 진행했습니다. 월급과 퇴직금이 함께 밀린 점이 비슷하고, 질문하신 분은 아직 기한이 남아 있다는 점이 다릅니다.",
+     "url": "https://www.icff.or.kr/advice/advice.php?ptype=view&code=advice_case&idx=14890"
+    },
+    {
+     "summary": "사례가 아닌 근로복지공단의 공식 안내입니다. 퇴직 후 6개월 이내이고 최근 1년 동안 1개월 이상 월급이 밀렸다면 1,000만 원 한도에서 생계비를 빌릴 수 있습니다. 이자는 연 1.5%, 보증료는 연 1%이며 노동청의 확인서가 필요합니다. 퇴사 한 달째라면 기간 조건에는 맞아 보이지만 신용 상태 등 심사가 남아 있습니다.",
+     "url": "https://welfare.comwel.or.kr/default/page.do?mCode=H050010020"
+    }
+   ],
+   "prepare": [
+    "노동청이 발급한 체불 임금등·사업주 확인서(처음 발급된 날짜를 꼭 적어 두기)",
+    "간이대지급금 지급청구서, 신분증, 본인 통장 사본",
+    "기한: 퇴직한 다음 날부터 1년 안에 진정 내기",
+    "기한: 확인서가 처음 발급된 날부터 6개월 안에 공단에 청구하기",
+    "기한: 생계비 융자는 퇴직 후 6개월 안에 신청하기(확인서를 받는 시간도 생각해 진정을 서두르기)"
+   ],
+   "missing": "회사가 6개월 이상 사업을 했는지, 산재보험 적용 대상인지는 알 수 없습니다. 작은 회사 퇴직자에게 무료로 노무사를 붙여 주는 제도도 있지만, 회사가 사실상 망한 경우의 '도산대지급금'에만 해당한다는 설명이 있고 직원 수 기준도 자료마다 10명 미만과 30명 미만으로 달라 확정하지 못했습니다. 1350이나 공단에 물어보세요."
+  },
+  {
+   "question": "신고해도 회사가 주지 않거나 대지급금으로 모자라면 어떻게 하나요?",
+   "expert": "변호사 (대한법률구조공단 무료 지원 가능, 서류 작성은 법무사도 가능)",
+   "answer": "남은 돈은 법원에 '지급명령'이나 소송을 내서 받아야 합니다. 마지막 3개월 평균 월급이 400만 원보다 적으면 대한법률구조공단에서 무료로 소송을 도와줍니다. 노동청에 신고하는 것만으로는 3년의 시효가 멈추지 않으니 주의하세요. 회사가 재산을 빼돌릴 것 같으면 재산을 묶어 두는 '가압류'도 함께 상담해 보세요.",
+   "laws": [
+    {
+     "name": "근로기준법",
+     "article": "제49조",
+     "gist": "월급을 받을 권리는 3년 동안 행사하지 않으면 사라집니다. 월급은 달마다 정해진 지급일을 기준으로 따로 셉니다.",
+     "url": "https://yellowenvelope.kr/blog/labor-20260417-01"
+    },
+    {
+     "name": "근로자퇴직급여 보장법",
+     "article": "제10조",
+     "gist": "퇴직금을 받을 권리도 3년 동안 행사하지 않으면 사라집니다.",
+     "url": "https://lawplayer.com/kr/act/009883"
+    },
+    {
+     "name": "민법",
+     "article": "제168조, 제174조",
+     "gist": "소송, 가압류, 회사가 빚을 인정하는 행위가 있어야 시효가 멈춥니다. 내용증명만 보냈다면 6개월 안에 소송 등을 해야 효과가 있습니다.",
+     "url": "https://www.lawnguide.co.kr/guide/wage/unpaid-wage-statute-of-limitations"
+    },
+    {
+     "name": "근로기준법",
+     "article": "제38조",
+     "gist": "회사 재산이 경매 등으로 팔리면 마지막 3개월분 월급은 은행 담보나 세금보다 먼저 받을 수 있습니다. 마지막 3년분 퇴직금도 근로자퇴직급여 보장법 제12조에 따라 같은 보호를 받습니다.",
+     "url": "https://yklawyer.tistory.com/548065"
+    },
+    {
+     "name": "근로기준법",
+     "article": "제43조의8",
+     "gist": "회사가 일부러 안 준 것이 분명하거나, 1년에 3개월 이상 밀렸거나, 밀린 돈이 3개월분 통상임금 이상이면 최대 3배까지 법원에 청구할 수 있습니다. 퇴직금은 이 계산에서 빠집니다.",
+     "url": "https://lawplayer.com/kr/article/001872/004308"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "대법원 2015다204762 판결을 소개한 글입니다. 먼저 받을 권리가 있는 월급과 퇴직금이라도, 경매에서는 정해진 마감일까지 법원에 '나도 받을 돈이 있다'고 신청해야 받을 수 있다고 했습니다. 회사 재산이 경매로 넘어가면 질문하신 분도 똑같이 조심해야 합니다. 지금 회사 재산이 경매 중인지는 알 수 없다는 점이 다릅니다.",
+     "url": "https://laborlawseok.tistory.com/entry/%EB%85%B8%EB%AC%B4-24015-%EC%B5%9C%EC%A2%85-3%EA%B0%9C%EC%9B%94%EB%B6%84%EC%9D%98-%EC%9D%98%EB%AF%B8-%EA%B3%A0%EC%B0%B0feat-%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%9A%B0%EC%84%A0%EB%B3%80%EC%A0%9C%EA%B6%8C"
+    },
+    {
+     "summary": "사례가 아닌 고용노동부 공식 안내입니다. 밀릴 당시 마지막 3개월 평균 월급이 400만 원 미만이면 소송 비용과 변호사 비용을 지원하지만, 졌을 때 상대방의 소송 비용은 지원하지 않습니다. 질문하신 분의 월급이 이 기준보다 적은지 확인해야 합니다.",
+     "url": "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do"
+    }
+   ],
+   "prepare": [
+    "체불 임금등·사업주 확인서와 주민등록등본",
+    "회사가 법인이면 법인등기부등본",
+    "회사의 부동산, 자동차, 거래처, 은행 계좌 등 아는 재산 정보",
+    "회사가 밀린 돈을 인정한 문자, 각서, 녹음",
+    "기한: 각 월급 지급일과 퇴직일부터 3년 안에 소송이나 지급명령 신청하기",
+    "기한: 판결로 대지급금을 받으려면 퇴직한 다음 날부터 2년 안에 소송 내기"
+   ],
+   "missing": "밀린 월급이 두 달이라 3배 배상 조건 중 '3개월 이상'에는 못 미칠 수 있습니다. 다른 수당도 밀렸는지, 일부러 안 준 것인지는 변호사와 따져 보아야 합니다. 회사에 실제로 재산이 있는지 알 수 없어, 판결을 받아도 모두 받을 수 있을지는 확실하지 않습니다."
+  },
+  {
+   "question": "스스로 그만두었는데도 실업급여를 받을 수 있나요?",
+   "expert": "고용센터 (이의 제기 등 다툼이 생기면 노무사)",
+   "answer": "받을 수 있는 가능성이 있습니다. 그만두기 전 1년 안에 월급이 두 달 이상 밀렸다면, 스스로 그만두었어도 '정당한 이유'로 볼 수 있기 때문입니다. 고용보험에 든 날이 180일 이상이고 일자리를 찾고 있어야 하며, 최종 판단은 고용센터가 합니다. 퇴사 다음 날부터 12개월이 지나면 남은 날이 있어도 받지 못하니 바로 신청하세요.",
+   "laws": [
+    {
+     "name": "고용보험법 시행규칙",
+     "article": "제101조 제2항 별표 2",
+     "gist": "그만두기 전 1년 안에 월급이 2개월 이상 밀렸다면, 스스로 그만두었어도 실업급여를 막지 않는 이유가 됩니다.",
+     "url": "https://dreamcat.tistory.com/629"
+    },
+    {
+     "name": "고용보험법",
+     "article": "제40조",
+     "gist": "그만두기 전 18개월 동안 고용보험에 든 날이 합쳐서 180일 이상이어야 합니다. 일할 뜻이 있고 일자리를 찾고 있어야 합니다.",
+     "url": "https://www.hrsideteam.com/0e0f00b2-98b2-4302-8750-cca6af358deb"
+    },
+    {
+     "name": "고용보험법",
+     "article": "제42조, 제48조",
+     "gist": "그만둔 뒤 바로 고용센터에 가서 실업을 신고해야 합니다. 실업급여는 원칙적으로 퇴사 다음 날부터 12개월 안에서만 받을 수 있습니다.",
+     "url": "https://korea.legal/wiki/구직급여-수급자격-인정-신청"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "고용보험심사위원회 2019재결 제154호입니다. 회사가 퇴사 이유를 '개인사정'으로 신고했지만 근로자가 '임금체불'로 고쳤고, 고용센터가 처음에 거절한 실업급여도 다시 심사해 인정받았습니다. 월급이 밀려 스스로 그만둔 점이 비슷합니다. 이 회사는 직원이 100명이 넘고 회생 절차를 밟았으며, 월급이 주로 늦게 나온 경우라는 점이 다릅니다.",
+     "url": "https://www.law.go.kr/LSW/eiacInfoP.do?decsnDocDatSeq=11625&mode=6&cmtClsCd=460107"
+    }
+   ],
+   "prepare": [
+    "회사가 퇴사 이유를 '개인사정'으로 신고했는지 고용센터나 근로복지공단에 확인하기",
+    "잘못 적혀 있으면 '임금체불로 인한 퇴사'로 고쳐 달라고 요청하기",
+    "월급이 안 들어온 것을 보여 주는 통장 내역, 급여명세서, 근로계약서",
+    "노동청 진정 접수증이나 체불 임금등·사업주 확인서",
+    "기한: 퇴사 다음 날부터 12개월 안에 모두 받아야 하므로 지금 바로 신청하기"
+   ],
+   "missing": "고용보험에 가입되어 있었는지, 사직서에 이유를 어떻게 적었는지 알 수 없습니다. '두 달'을 어떻게 세는지는 고용센터가 밀린 기록을 보고 판단하므로, 마지막 달 월급의 지급일이 퇴사 뒤였다면 특히 미리 확인하세요."
+  }
+ ],
+ "report": "# 임금 체불\n\n먼저 노무사를 찾아가세요. 노동청 임금체불 신고(진정)와 나라가 밀린 돈을 대신 주는 '대지급금' 준비를 함께 맡길 수 있기 때문입니다. 비용이 부담되면 고용노동부 상담전화 1350에 물어보고 직접 신고해도 되고, 소송까지 가면 변호사나 대한법률구조공단(132)이 맞습니다. 그만둔 지 한 달이라 법이 정한 지급기한 14일은 합의로 미룬 것이 아니라면 이미 지났으니, 증거를 모아 노동청에 진정을 내고 고용센터에 실업급여도 바로 신청해 보세요. 돈을 다 받기 전에는 '처벌을 원하지 않는다'거나 '더 청구하지 않는다'는 서류에 서명하지 않는 것이 안전합니다. 월급 액수, 근무시간, 회사의 재산과 폐업 여부를 몰라 받을 금액은 계산하지 못했고, 법 조항은 대부분 법령을 옮겨 적거나 풀어 쓴 민간 자료로 확인했으니 상담 때 최신 조문을 다시 확인하세요.\n\n## 회사가 돈이 없다고 해도 밀린 월급과 퇴직금을 받을 권리가 있나요? 무엇까지 청구할 수 있나요?\n\n네, 회사 사정이 어렵다는 이유만으로 줄 의무가 없어지지 않습니다. 1년 넘게 일했으므로 주 15시간 이상 근무했다면 퇴직금도 받을 수 있고, 1년 6개월이면 대략 45일분의 평균임금이 기준입니다. 퇴직 후 14일이 지나면 원칙적으로 연 20%의 지연이자가 붙습니다. 직원이 5명 이상인 회사이므로 쓰지 못한 연차가 있다면 그 수당도 함께 확인하세요.\n\n**찾아갈 전문가:** 노무사\n\n### 법 조항\n\n- **근로기준법 제36조**: 회사는 직원이 그만두면 14일 안에 월급 등 줄 돈을 모두 주어야 합니다. 특별한 사정이 있을 때 서로 합의해야만 날짜를 미룰 수 있습니다. ([출처](https://lawplayer.com/kr/article/001872/003600))\n- **근로기준법 제37조 (시행령 제17조)**: 기한까지 주지 않은 월급과 퇴직금에는 다음 날부터 연 20%의 지연이자가 붙습니다. 회사가 회생·파산 절차에 들어간 경우 등에는 이자가 붙지 않는 기간이 있을 수 있습니다. ([출처](https://policylaw.kr/wage-arrears))\n- **근로자퇴직급여 보장법 제4조, 제8조, 제11조**: 1년 이상, 주 15시간 이상 일했다면 1년마다 30일분 이상의 평균임금을 퇴직금으로 받습니다. 회사에 퇴직금 규정이 없어도 마찬가지입니다. ([출처](https://korea.legal/wiki/%ED%87%B4%EC%A7%81%EA%B8%88-%EC%B2%AD%EA%B5%AC))\n- **근로자퇴직급여 보장법 제9조**: 퇴직금도 14일 안에 주어야 합니다. 원칙적으로 본인 이름의 개인형퇴직연금(IRP) 계좌로 받습니다. ([출처](https://lawplayer.com/kr/act/009883))\n- **근로기준법 제60조**: 직원 5명 이상인 회사에서 1년간 80% 이상 출근하면 15일의 유급휴가가 생깁니다. 1년이 안 된 기간에는 한 달 개근마다 1일이 생기며, 못 쓴 휴가는 퇴직할 때 수당으로 청구할 수 있습니다. ([출처](https://torusdraft.co.kr/%ED%87%B4%EC%82%AC-%ED%9B%84-%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%EC%9D%80-%EA%BC%AD-%EB%B0%9B%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-2026%EB%85%84-%EC%B5%9C%EC%8B%A0-%EA%B8%B0%EC%A4%80))\n\n### 실제 사례\n\n- 대법원 2005도9230 판결입니다. 회사가 어려워졌지만 갚으려는 노력도, 구체적인 지급 계획도, 직원과의 성실한 협의도 없었던 사장의 '어쩔 수 없었다'는 주장을 받아들이지 않았습니다. 회사가 돈이 없다고 말하는 점이 비슷합니다. 다만 사장의 형사책임을 다룬 사건이고, 권고사직이 있었다는 점은 다릅니다. ([출처](https://www.nodong.kr/case/403719))\n- 대법원 2001도204 판결입니다. 불황만을 이유로 월급을 안 주는 것은 허용되지 않지만, 최선을 다했는데도 도저히 줄 수 없었다면 사장이 처벌을 피할 수도 있다고 했습니다. 회사의 노력 정도에 따라 처벌 여부가 달라질 수 있다는 뜻이며, 밀린 돈을 줄 의무가 없어진다고 한 판결은 아닙니다. ([출처](https://www.law.go.kr/LSW/precInfoP.do?precSeq=80345))\n\n### 준비물과 기한\n\n- 근로계약서, 급여명세서, 월급 통장 거래내역\n- 입사일과 퇴사일을 보여 주는 자료(사직서, 4대보험 가입 내역 등)\n- 출퇴근 기록, 업무 메시지 등 실제로 일한 증거\n- 밀린 달과 금액, 남은 연차 일수를 적은 표\n- 사장이 '돈이 없다', '나중에 주겠다'고 한 문자나 녹음\n- 퇴직금을 받을 개인형퇴직연금(IRP) 계좌\n\n### 찾지 못한 점\n\n월급 액수, 근무시간, 연차 사용 내역을 몰라 금액은 계산하지 못했습니다. 월급이 밀린 기간이 퇴직금 계산에 어떻게 반영되는지, 퇴직연금에 가입된 회사인지도 노무사에게 확인하세요.\n\n## 어디에 어떻게 신고하고, 회사가 합의하자고 하면 무엇을 조심해야 하나요?\n\n고용노동부 노동포털이나 회사 주소지를 맡는 지방고용노동청에 '임금체불 진정'을 내면 됩니다. 감독관이 조사해 밀린 돈이 확인되면 '체불 임금등·사업주 확인서'를 받을 수 있고, 이 서류가 대지급금과 무료 소송 지원에 쓰입니다. 처벌을 원하지 않는다는 뜻을 한 번 밝히면 되돌리기 어려우니, 돈이 실제로 들어온 뒤에 결정하는 것이 안전합니다.\n\n**찾아갈 전문가:** 노무사 (고용노동부 1350에 문의하고 직접 신고하는 것도 가능)\n\n### 법 조항\n\n- **근로기준법 제107조 (개정 전 제109조)**: 퇴직 후 14일 안에 월급을 주지 않은 사장은 5년 이하 징역이나 5천만 원 이하 벌금을 받을 수 있습니다. 다만 원칙적으로 직원이 처벌을 원하지 않는다고 하면 재판에 넘길 수 없습니다. ([출처](https://company.alpscloud.co.kr/guide-wage-arrears.html))\n- **형사소송법 제232조 제3항**: 처벌을 원하지 않는다는 뜻은 1심 판결 전까지 밝힐 수 있습니다. 한 번 밝히면 다시 처벌해 달라고 할 수 없습니다. ([출처](https://hwaon.com/news/%EC%9E%84%EA%B8%88%EC%B2%B4%EB%B6%88-%EC%B2%98%EB%B2%8C-5%EB%85%84-%EC%9D%B4%ED%95%98-%EC%A7%95%EC%97%AD%EC%9C%BC%EB%A1%9C-%EC%83%81%ED%96%A5-%ED%87%B4%EC%A7%81%EA%B8%88-9%EC%9B%94))\n\n### 실제 사례\n\n- 퇴직금을 받고 진정을 취하하면서 처벌을 원하지 않는다고 밝힌 사람이, 나중에 야간수당과 연차수당으로 다시 진정을 냈지만 노동청이 사건을 끝낸 상담 사례입니다. 퇴직 후 돈을 못 받은 점이 비슷합니다. 이 사례는 5인 미만인지 다툼이 있었다는 점이 다르며, 받을 돈을 처음부터 빠짐없이 적어야 한다는 교훈을 줍니다. ([출처](https://www.dgworkhero.org/news/articleView.html?idxno=10591))\n- 대법원 2023도188 판결입니다. 직원과 합의해 퇴직금 주는 날을 미뤘더라도, 미룬 날까지 주지 않으면 죄가 된다고 했습니다. 퇴직금을 못 받은 점이 비슷하고, 이 사건은 퇴직할 때 날짜를 미루기로 합의했다는 점이 다릅니다. ([출처](https://www.kimchang.com/ko/insights/detail.kc?sch_section=4&idx=27855))\n- 대법원 2018다21821 판결을 소개한 글입니다. 이미 퇴직한 사람이 퇴직금을 포기하기로 한 약속은 효력이 있을 수 있다고 했습니다. 질문하신 분도 이미 퇴직했으므로 '더 이상 청구하지 않는다'는 합의서에 서명하면 못 받을 위험이 있습니다. 아직 서명한 서류가 없다면 이 사건과 다릅니다. ([출처](https://domolaw.co.kr/legal-guide/a6deb317-c21d-4c6b-ba29-828a94a2cbaf))\n\n### 준비물과 기한\n\n- 회사 이름, 주소, 대표자 이름과 연락처, 사업자등록번호(아는 만큼)\n- 밀린 월급, 퇴직금, 연차수당, 지연이자를 모두 적은 목록\n- 대지급금까지 생각하면 퇴직한 다음 날부터 1년 안에 진정을 내야 합니다\n- 회사가 내민 합의서는 서명 전에 노무사에게 보여 주기\n- 나누어 받기로 하면 날짜와 금액을 글로 남기고, 전액을 받은 뒤에 취하 여부 정하기\n\n### 찾지 못한 점\n\n처벌 수위는 최근 높아졌습니다. 자료에 따르면 퇴직금은 2026년 9월 18일, 월급은 10월 8일부터 새 기준이 적용되며, 그전에 지급기한이 지난 돈은 예전 기준(3년 이하 징역 또는 3천만 원 이하 벌금)을 따릅니다. 정확한 퇴사일을 몰라 어느 쪽인지는 확인하지 못했습니다.\n\n## 회사에 정말 돈이 없다면 나라에서 먼저 받을 수 있는 돈이 있나요?\n\n'간이대지급금'은 회사가 망하지 않았어도 나라가 밀린 돈의 일부를 먼저 주는 제도입니다. 마지막 3개월분 월급은 700만 원, 퇴직금도 700만 원까지이고 둘을 합쳐 최대 1,000만 원입니다. 회사가 퇴직일까지 6개월 이상 사업을 했어야 하는 등 조건이 있어 심사를 받아야 합니다. 당장 생활비가 급하면 낮은 이자로 빌리는 '체불근로자 생계비 융자'도 있지만, 이것은 갚아야 하는 돈입니다.\n\n**찾아갈 전문가:** 노무사 (신청은 근로복지공단 1588-0075)\n\n### 법 조항\n\n- **임금채권보장법 제7조**: 회사가 월급과 퇴직금을 주지 못하면 나라가 대신 줄 수 있습니다. 노동청의 확인서나 법원 판결 등으로 밀린 돈이 확인되어야 합니다. ([출처](https://korea.legal/wiki/%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%8B%A0%EC%B2%AD))\n- **임금채권보장법 시행령 제7조, 제8조, 제9조**: 퇴직한 다음 날부터 진정은 1년 안에, 소송은 2년 안에 내야 합니다. 그 뒤 확인서는 처음 발급된 날부터 6개월, 판결은 1년 안에 공단에 돈을 청구해야 합니다. ([출처](https://saryemadang.com/guides/unpaid-wages-labor-office-complaint))\n\n### 실제 사례\n\n- 월급과 퇴직금 약 632만 원을 못 받은 외국인 근로자가 2023년 11월 24일에 확인서를 받았지만, 6개월이 지난 2024년 7월 3일에 신청해 간이대지급금을 받지 못했습니다. 이후 법률구조공단의 도움으로 소송을 진행했습니다. 월급과 퇴직금이 함께 밀린 점이 비슷하고, 질문하신 분은 아직 기한이 남아 있다는 점이 다릅니다. ([출처](https://www.icff.or.kr/advice/advice.php?ptype=view&code=advice_case&idx=14890))\n- 사례가 아닌 근로복지공단의 공식 안내입니다. 퇴직 후 6개월 이내이고 최근 1년 동안 1개월 이상 월급이 밀렸다면 1,000만 원 한도에서 생계비를 빌릴 수 있습니다. 이자는 연 1.5%, 보증료는 연 1%이며 노동청의 확인서가 필요합니다. 퇴사 한 달째라면 기간 조건에는 맞아 보이지만 신용 상태 등 심사가 남아 있습니다. ([출처](https://welfare.comwel.or.kr/default/page.do?mCode=H050010020))\n\n### 준비물과 기한\n\n- 노동청이 발급한 체불 임금등·사업주 확인서(처음 발급된 날짜를 꼭 적어 두기)\n- 간이대지급금 지급청구서, 신분증, 본인 통장 사본\n- 기한: 퇴직한 다음 날부터 1년 안에 진정 내기\n- 기한: 확인서가 처음 발급된 날부터 6개월 안에 공단에 청구하기\n- 기한: 생계비 융자는 퇴직 후 6개월 안에 신청하기(확인서를 받는 시간도 생각해 진정을 서두르기)\n\n### 찾지 못한 점\n\n회사가 6개월 이상 사업을 했는지, 산재보험 적용 대상인지는 알 수 없습니다. 작은 회사 퇴직자에게 무료로 노무사를 붙여 주는 제도도 있지만, 회사가 사실상 망한 경우의 '도산대지급금'에만 해당한다는 설명이 있고 직원 수 기준도 자료마다 10명 미만과 30명 미만으로 달라 확정하지 못했습니다. 1350이나 공단에 물어보세요.\n\n## 신고해도 회사가 주지 않거나 대지급금으로 모자라면 어떻게 하나요?\n\n남은 돈은 법원에 '지급명령'이나 소송을 내서 받아야 합니다. 마지막 3개월 평균 월급이 400만 원보다 적으면 대한법률구조공단에서 무료로 소송을 도와줍니다. 노동청에 신고하는 것만으로는 3년의 시효가 멈추지 않으니 주의하세요. 회사가 재산을 빼돌릴 것 같으면 재산을 묶어 두는 '가압류'도 함께 상담해 보세요.\n\n**찾아갈 전문가:** 변호사 (대한법률구조공단 무료 지원 가능, 서류 작성은 법무사도 가능)\n\n### 법 조항\n\n- **근로기준법 제49조**: 월급을 받을 권리는 3년 동안 행사하지 않으면 사라집니다. 월급은 달마다 정해진 지급일을 기준으로 따로 셉니다. ([출처](https://yellowenvelope.kr/blog/labor-20260417-01))\n- **근로자퇴직급여 보장법 제10조**: 퇴직금을 받을 권리도 3년 동안 행사하지 않으면 사라집니다. ([출처](https://lawplayer.com/kr/act/009883))\n- **민법 제168조, 제174조**: 소송, 가압류, 회사가 빚을 인정하는 행위가 있어야 시효가 멈춥니다. 내용증명만 보냈다면 6개월 안에 소송 등을 해야 효과가 있습니다. ([출처](https://www.lawnguide.co.kr/guide/wage/unpaid-wage-statute-of-limitations))\n- **근로기준법 제38조**: 회사 재산이 경매 등으로 팔리면 마지막 3개월분 월급은 은행 담보나 세금보다 먼저 받을 수 있습니다. 마지막 3년분 퇴직금도 근로자퇴직급여 보장법 제12조에 따라 같은 보호를 받습니다. ([출처](https://yklawyer.tistory.com/548065))\n- **근로기준법 제43조의8**: 회사가 일부러 안 준 것이 분명하거나, 1년에 3개월 이상 밀렸거나, 밀린 돈이 3개월분 통상임금 이상이면 최대 3배까지 법원에 청구할 수 있습니다. 퇴직금은 이 계산에서 빠집니다. ([출처](https://lawplayer.com/kr/article/001872/004308))\n\n### 실제 사례\n\n- 대법원 2015다204762 판결을 소개한 글입니다. 먼저 받을 권리가 있는 월급과 퇴직금이라도, 경매에서는 정해진 마감일까지 법원에 '나도 받을 돈이 있다'고 신청해야 받을 수 있다고 했습니다. 회사 재산이 경매로 넘어가면 질문하신 분도 똑같이 조심해야 합니다. 지금 회사 재산이 경매 중인지는 알 수 없다는 점이 다릅니다. ([출처](https://laborlawseok.tistory.com/entry/%EB%85%B8%EB%AC%B4-24015-%EC%B5%9C%EC%A2%85-3%EA%B0%9C%EC%9B%94%EB%B6%84%EC%9D%98-%EC%9D%98%EB%AF%B8-%EA%B3%A0%EC%B0%B0feat-%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%9A%B0%EC%84%A0%EB%B3%80%EC%A0%9C%EA%B6%8C))\n- 사례가 아닌 고용노동부 공식 안내입니다. 밀릴 당시 마지막 3개월 평균 월급이 400만 원 미만이면 소송 비용과 변호사 비용을 지원하지만, 졌을 때 상대방의 소송 비용은 지원하지 않습니다. 질문하신 분의 월급이 이 기준보다 적은지 확인해야 합니다. ([출처](https://labor.moel.go.kr/minwonSysInfo/wagesolway.do))\n\n### 준비물과 기한\n\n- 체불 임금등·사업주 확인서와 주민등록등본\n- 회사가 법인이면 법인등기부등본\n- 회사의 부동산, 자동차, 거래처, 은행 계좌 등 아는 재산 정보\n- 회사가 밀린 돈을 인정한 문자, 각서, 녹음\n- 기한: 각 월급 지급일과 퇴직일부터 3년 안에 소송이나 지급명령 신청하기\n- 기한: 판결로 대지급금을 받으려면 퇴직한 다음 날부터 2년 안에 소송 내기\n\n### 찾지 못한 점\n\n밀린 월급이 두 달이라 3배 배상 조건 중 '3개월 이상'에는 못 미칠 수 있습니다. 다른 수당도 밀렸는지, 일부러 안 준 것인지는 변호사와 따져 보아야 합니다. 회사에 실제로 재산이 있는지 알 수 없어, 판결을 받아도 모두 받을 수 있을지는 확실하지 않습니다.\n\n## 스스로 그만두었는데도 실업급여를 받을 수 있나요?\n\n받을 수 있는 가능성이 있습니다. 그만두기 전 1년 안에 월급이 두 달 이상 밀렸다면, 스스로 그만두었어도 '정당한 이유'로 볼 수 있기 때문입니다. 고용보험에 든 날이 180일 이상이고 일자리를 찾고 있어야 하며, 최종 판단은 고용센터가 합니다. 퇴사 다음 날부터 12개월이 지나면 남은 날이 있어도 받지 못하니 바로 신청하세요.\n\n**찾아갈 전문가:** 고용센터 (이의 제기 등 다툼이 생기면 노무사)\n\n### 법 조항\n\n- **고용보험법 시행규칙 제101조 제2항 별표 2**: 그만두기 전 1년 안에 월급이 2개월 이상 밀렸다면, 스스로 그만두었어도 실업급여를 막지 않는 이유가 됩니다. ([출처](https://dreamcat.tistory.com/629))\n- **고용보험법 제40조**: 그만두기 전 18개월 동안 고용보험에 든 날이 합쳐서 180일 이상이어야 합니다. 일할 뜻이 있고 일자리를 찾고 있어야 합니다. ([출처](https://www.hrsideteam.com/0e0f00b2-98b2-4302-8750-cca6af358deb))\n- **고용보험법 제42조, 제48조**: 그만둔 뒤 바로 고용센터에 가서 실업을 신고해야 합니다. 실업급여는 원칙적으로 퇴사 다음 날부터 12개월 안에서만 받을 수 있습니다. ([출처](https://korea.legal/wiki/구직급여-수급자격-인정-신청))\n\n### 실제 사례\n\n- 고용보험심사위원회 2019재결 제154호입니다. 회사가 퇴사 이유를 '개인사정'으로 신고했지만 근로자가 '임금체불'로 고쳤고, 고용센터가 처음에 거절한 실업급여도 다시 심사해 인정받았습니다. 월급이 밀려 스스로 그만둔 점이 비슷합니다. 이 회사는 직원이 100명이 넘고 회생 절차를 밟았으며, 월급이 주로 늦게 나온 경우라는 점이 다릅니다. ([출처](https://www.law.go.kr/LSW/eiacInfoP.do?decsnDocDatSeq=11625&mode=6&cmtClsCd=460107))\n\n### 준비물과 기한\n\n- 회사가 퇴사 이유를 '개인사정'으로 신고했는지 고용센터나 근로복지공단에 확인하기\n- 잘못 적혀 있으면 '임금체불로 인한 퇴사'로 고쳐 달라고 요청하기\n- 월급이 안 들어온 것을 보여 주는 통장 내역, 급여명세서, 근로계약서\n- 노동청 진정 접수증이나 체불 임금등·사업주 확인서\n- 기한: 퇴사 다음 날부터 12개월 안에 모두 받아야 하므로 지금 바로 신청하기\n\n### 찾지 못한 점\n\n고용보험에 가입되어 있었는지, 사직서에 이유를 어떻게 적었는지 알 수 없습니다. '두 달'을 어떻게 세는지는 고용센터가 밀린 기록을 보고 판단하므로, 마지막 달 월급의 지급일이 퇴사 뒤였다면 특히 미리 확인하세요.\n\n> 이 자료는 상담 전에 보는 참고용 정리이며 법률 자문이 아닙니다. 결정하기 전에 출처를 확인하고 전문가와 상담하세요.",
+ "error": "",
+ "tokens": 379731,
+ "started": 1798610034.2877877,
+ "ended": 1798610135.2864316,
+ "budget": {
+  "tavily_search": 20
+ },
+ "calls": {
+  "tavily_search": 18
+ },
+ "tool_log": [
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로기준법 제36조 금품 청산 14일 이내 제37조 미지급 임금 지연이자 연 100분의 20 제49조 임금의 시효 3년",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로자퇴직급여 보장법 제9조 퇴직금의 지급 14일 제10조 시효 3년 제8조 30일분 평균임금 계속근로 1년",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "간이대지급금 상한액 1000만원 임금 700만원 퇴직금 700만원 신청기한 체불임금등 사업주확인서 6개월 퇴직 후 1년 이내 진정 임금채권보장법 제7조",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "고용보험법 시행규칙 별표 2 수급자격이 제한되지 않는 정당한 이직 사유 임금체불 2개월 이상 자진퇴사 실업급여",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "임금체불 진정 취하 처벌불원 재진정 불가 반의사불벌죄 근로기준법 제109조 2025 개정 주의",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "대법원 판례 회사 자금사정 경영난 임금 퇴직금 미지급 책임 근로기준법 위반 불가피한 사정 판결",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "대한법률구조공단 임금체불 무료 법률구조 체불 임금등 사업주확인서 소송 월평균임금 400만원 미만 가압류 지급명령",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "임금채권보장법 시행령 제7조 제9조 퇴직한 날의 다음 날부터 1년 이내 진정 2년 이내 소송 체불 임금등 사업주 확인서 최초 발급 6개월 이내 청구 조문",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "대지급금 조력지원 공인노무사 무료 국선노무사 상시근로자 10명 미만 월평균보수 신청 자격 임금채권보장법",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로기준법 제43조의8 체불 임금 3배 이내 손해배상 청구 요건 명백한 고의 3개월 이상 퇴직 근로자",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로기준법 제38조 임금채권의 우선변제 최종 3개월분 임금 재해보상금 최종 3년간 퇴직급여 배당요구 종기 대법원 판결 가압류",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "고용노동청 임금체불 진정 소멸시효 중단 안 됨 임금채권 3년 소송 지급명령 판례",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "임금체불 자진퇴사 구직급여 수급자격 불인정 취소 재결 사례 고용보험심사위원회 2개월 이상 체불 이직확인서 정정",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "대법원 체불임금 조건부 처벌불원 의사표시 효력 합의 나머지 지급 조건 판결 근로기준법 위반 퇴직금",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "고용보험법 제48조 수급기간 이직일 다음날부터 12개월 구직급여 신청 지체 없이 제40조 18개월 180일",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로복지공단 체불근로자 생계비 융자 퇴직 근로자 대상 요건 한도 1000만원 금리 1.0% 신청기한 퇴직 후 6개월",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "대법원 2023. 7. 13. 선고 2023도188 판결 퇴직금 지급기일 연장 합의 연장된 기일 미지급 처벌",
+    "search_depth": "advanced"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "근로기준법 제60조 연차 미사용수당 퇴직 시 청구 1년 이상 근무 15일 5인 이상 사업장 대법원 1년 근무 퇴직 다음 날 근로관계",
+    "search_depth": "advanced"
+   }
+  }
+ ],
+ "seen": [
+  "http://inochong.org/index.php?mid=faq&document_srl=4398&m=0",
+  "http://www.samili.com/labor/content/issue/view.asp?idx=2256",
+  "http://www.sinmungo.kr/film/page/index.php?m=cns&type=view&code=faqw&page=1&num=333&keyfield=&key=&p=3&v=bd",
+  "https://ai.bznav.com/contents/3053174",
+  "https://awoo.or.kr/issues/unemployment-benefit-resignation-eligibility",
+  "https://bigcase.ai/cases/%EB%8C%80%EB%B2%95%EC%9B%90/2001%EB%8F%84204",
+  "https://blog.naver.com/ybm7979/222990301400",
+  "https://brunch.co.kr/@23d95efc2741482/217",
+  "https://casenote.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C38%EC%A1%B0",
+  "https://chakob.blog/13056",
+  "https://clausenote.com/guide/wage-arrears-severance-claim-procedure",
+  "https://company.alpscloud.co.kr/guide-wage-arrears.html",
+  "https://domolaw.co.kr/legal-guide/a6deb317-c21d-4c6b-ba29-828a94a2cbaf",
+  "https://dowonhr.com/52/?bmode=view&idx=142207433",
+  "https://dowonhr.com/52?bmode=view&idx=142207433",
+  "https://dreamcat.tistory.com/629",
+  "https://eiec.kdi.re.kr/policy/customView.do?polc_seq=903&pg=1&pp=10&search_txt=&pa_cd=0001300009&child_cd=000130000900001",
+  "https://glasswallet.com/blog/parental-leave-company-closure-guide",
+  "https://glasswallet.com/blog/wage-subrogation-payment-guide",
+  "https://gruttuisfree.tistory.com/entry/unpaid-severance-pay-relief-2026",
+  "https://hereissuetell.tistory.com/entry/%EC%9E%84%EA%B8%88-%EB%B0%80%EB%A0%B8%EB%8B%A4%EB%A9%B4-%EC%97%B0-1%EB%A1%9C-%EC%B5%9C%EB%8C%80-1000%EB%A7%8C%EC%9B%90-2026%EB%85%84-%EC%B2%B4%EB%B6%88%EA%B7%BC%EB%A1%9C%EC%9E%90-%EC%83%9D%EA%B3%84%EB%B9%84-%EB%8C%80%EC%B6%9C-%EC%8B%A0%EC%B2%AD%EB%B0%A9%EB%B2%95",
+  "https://hrdb.kr/download3?wm_table=sp_wm_qnaHr&wm_id=3628",
+  "https://hwaon.com/news/%EC%9E%84%EA%B8%88%EC%B2%B4%EB%B6%88-%EC%B2%98%EB%B2%8C-5%EB%85%84-%EC%9D%B4%ED%95%98-%EC%A7%95%EC%97%AD%EC%9C%BC%EB%A1%9C-%EC%83%81%ED%96%A5-%ED%87%B4%EC%A7%81%EA%B8%88-9%EC%9B%94",
+  "https://jeonseung.co.kr/insights/imgeum-chebul-cheobeol-2026",
+  "https://jsulaw.co.kr/faq/%ED%87%B4%EC%A7%81%EA%B8%88%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%EA%B3%84%EC%82%B0%EB%90%98%EA%B3%A0-%EC%84%B1%EA%B3%BC%EA%B8%89%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%EB%8F%84-%ED%8F%AC%ED%95%A8%EB%90%98%EB%82%98%EC%9A%94",
+  "https://korea.legal/wiki/%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%8B%A0%EC%B2%AD",
+  "https://korea.legal/wiki/%ED%87%B4%EC%A7%81%EA%B8%88-%EC%B2%AD%EA%B5%AC",
+  "https://korea.legal/wiki/구직급여-수급자격-인정-신청",
+  "https://korea4.com/unpaid-wages-unemployment-benefit",
+  "https://kr.linkedin.com/pulse/%EA%B3%B5%EC%9D%B8%EB%85%B8%EB%AC%B4%EC%82%AC%EC%9D%98-%EC%A7%81%EB%AC%B4%EC%99%80-%EC%97%85%EB%AC%B4%EC%98%81%EC%97%AD-bongsoo-jung-gyogc",
+  "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do",
+  "https://laborlawseok.tistory.com/entry/%EB%85%B8%EB%AC%B4-24015-%EC%B5%9C%EC%A2%85-3%EA%B0%9C%EC%9B%94%EB%B6%84%EC%9D%98-%EC%9D%98%EB%AF%B8-%EA%B3%A0%EC%B0%B0feat-%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%9A%B0%EC%84%A0%EB%B3%80%EC%A0%9C%EA%B6%8C",
+  "https://lawplayer.com/kr/act/009883",
+  "https://lawplayer.com/kr/article/001872/003600",
+  "https://lawplayer.com/kr/article/001872/004308",
+  "https://lawtalknews.co.kr/article/TH4PEOKD68YA",
+  "https://life.infoyul.com/unemployment-voluntary-quit-2026",
+  "https://m.blog.naver.com/PostView.naver?blogId=y10237&logNo=220314577033",
+  "https://m.blog.naver.com/dowon2038/224078670608",
+  "https://m.blog.naver.com/govsupport/224397931728",
+  "https://m.blog.naver.com/gundalin/222015318394",
+  "https://node.pe.kr/guide-20260610-01",
+  "https://opcl.kr/policy-details/HTAiIH8BX7SBhtxa2Niq",
+  "https://policylaw.kr/wage-arrears",
+  "https://realbuja.com/toejikgeum-jigeup-jogeon-2026",
+  "https://saryemadang.com/guides/unpaid-wages-labor-office-complaint",
+  "https://shift2cal.com/ko/blog/severance-pay-korea-toejikgeum-shift-workers-15-hours-one-year-average-wage",
+  "https://taxcalc.co.kr/blog/simplified-wage-arrears-payment-2026.html",
+  "https://torusdraft.co.kr/%ED%87%B4%EC%82%AC-%ED%9B%84-%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%EC%9D%80-%EA%BC%AD-%EB%B0%9B%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-2026%EB%85%84-%EC%B5%9C%EC%8B%A0-%EA%B8%B0%EC%A4%80",
+  "https://welfare.comwel.or.kr/default/page.do?mCode=H050010020",
+  "https://whallaw.com/62",
+  "https://www.delightlabor.com/information?bmode=view&idx=169874728",
+  "https://www.dgworkhero.org/news/articleView.html?idxno=10591",
+  "https://www.everywww.com/2026/09/annual-leave-accrual-allowance-guide.html",
+  "https://www.fcmedia.co.kr/news/articleView.html?idxno=28397",
+  "https://www.helpmetax.co.kr/laws/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C43%EC%A1%B0%EC%9D%988",
+  "https://www.hrsideteam.com/0e0f00b2-98b2-4302-8750-cca6af358deb",
+  "https://www.hrsideteam.com/wage-claim-guarantee",
+  "https://www.icff.or.kr/advice/advice.php?ptype=view&code=advice_case&idx=14890",
+  "https://www.instagram.com/p/DehG5fno6gt",
+  "https://www.instagram.com/reel/DfZnDMFv8fN",
+  "https://www.instagram.com/reel/Dfy_LeIjXZR?__d=11%252F",
+  "https://www.instagram.com/reel/DhcUkGMoe5T",
+  "https://www.kimchang.com/ko/insights/detail.kc?sch_section=4&idx=27855",
+  "https://www.kli.re.kr/kli/prcdntView.es?mid=a10202000000&prcdnt_no=137998",
+  "https://www.kli.re.kr/kli/prcdntView.es?prcdnt_no=131023&mid=a10202000000&keyYear=&keyField=&keyWord=&currentPage=30",
+  "https://www.koreayouthdaily.com/news/527790",
+  "https://www.koscaj.com/news/articleView.html?idxno=319158",
+  "https://www.law.go.kr/LSW/eiacInfoP.do?decsnDocDatSeq=11593&mode=6&cmtClsCd=460107",
+  "https://www.law.go.kr/LSW/eiacInfoP.do?decsnDocDatSeq=11625&mode=6&cmtClsCd=460107",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=238599",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=80345",
+  "https://www.lawnguide.co.kr/guide/wage/unpaid-wage-statute-of-limitations",
+  "https://www.lawnguide.co.kr/guide/wage/wage-resigned-unpaid-allowance-claim",
+  "https://www.lawtalk.co.kr/posts/167690",
+  "https://www.lawtalk.co.kr/posts/190268",
+  "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202511070435239930953",
+  "https://www.nodong.kr/case/403719",
+  "https://www.seoullabor.or.kr/portal/bbs/selectBbs.do?bbs_code=A1013&bbs_seq=1496",
+  "https://www.shinkim.com/kor/media/lawinfo/134",
+  "https://www.studykoreanews.com/news/articleView.html?idxno=2554",
+  "https://www.youtube.com/watch?v=Hg15IwO9bwY",
+  "https://www.youtube.com/watch?v=hTzEYDtU3ZE",
+  "https://yellowenvelope.kr/blog/guide-20260409-01",
+  "https://yellowenvelope.kr/blog/guide-20260610-01",
+  "https://yellowenvelope.kr/blog/guide-20260707-01",
+  "https://yellowenvelope.kr/blog/labor-20260417-01",
+  "https://yellowenvelope.kr/blog/labor-20260516-01",
+  "https://yellowenvelope.kr/blog/news-20260331-02",
+  "https://yklawyer.tistory.com/548065",
+  "https://younomusa.tistory.com/entry/%EB%AC%B4%EB%A3%8C%EA%B5%AD%EC%84%A0%EB%85%B8%EB%AC%B4%EC%82%AC-%EC%A0%9C%EB%8F%84%EB%8C%80%EC%A7%80%EA%B8%89%EA%B8%88-%EC%97%85%EB%AC%B4%EC%A7%80%EC%9B%90%EB%B6%80%EB%8B%B9%ED%95%B4%EA%B3%A0-%EA%B6%8C%EB%A6%AC%EA%B5%AC%EC%A0%9C"
+ ]
+}

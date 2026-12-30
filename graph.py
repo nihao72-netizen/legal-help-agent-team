@@ -5,7 +5,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-from config import CFG, answer_format, lead, topic, worker_model
+from config import CFG, answer_format, lead, search_limit, topic, worker_model
 from review import review, synthesize
 from state import Meter, TeamState, find_urls, latest
 
@@ -18,7 +18,9 @@ def plan(state: TeamState) -> dict:
         p = lead().with_structured_output(T.Plan).invoke(
             [{"role": "system", "content": T.plan_prompt()},
              {"role": "user", "content": request(inp)}], config=m.config)
-    tasks = [t.model_dump() for t in p.tasks][:CFG.MAX_TASKS]   # 모델이 많이 만들어도 코드가 자른다
+    tasks = [t.model_dump() for t in p.tasks]
+    rest = [t for t in tasks if t.get("rest")][:1]   # 과제가 많아 잘리더라도 나머지 담당 한 명은 꼭 남긴다
+    tasks = [t for t in tasks if not t.get("rest")][:CFG.MAX_TASKS - len(rest)] + rest
     return {"tasks": tasks, "todo": list(range(len(tasks))), "attempt": 1, "usage": [m.row("기획")],
             "log": [f"1. 기획: 과제 {len(tasks)}개"] + [f"     {i}. {t['title']}" for i, t in enumerate(tasks)]}
 
@@ -66,7 +68,7 @@ def run_worker(state: dict, message: str, m: Meter) -> dict:
     T = topic()
     tools = T.tools(state["input"])
     agent = create_agent(worker_model(), tools=tools, system_prompt=T.worker_prompt(state["task"]),
-                         response_format=answer_format(T.Result), middleware=tool_limits(tools, CFG.TOOL_BUDGET))
+                         response_format=answer_format(T.Result), middleware=tool_limits(tools, search_limit(state["task"])))
     out = agent.invoke({"messages": [{"role": "user", "content": message}]}, config=m.config)
     return {"result": out["structured_response"].model_dump(), **trace(out["messages"], tools)}
 

@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from config import CFG, search_tool
+from config import CFG, search_limit, search_tool
 
 EXAMPLE = False
 NAME = "내 상황에 맞는 전문가 찾기와 법률 정보 정리"
@@ -14,6 +14,7 @@ INPUT_LABEL = "내 상황"
 PARAMS = {}   # 입력마다 따로 정할 숫자 조건이 없다
 
 EXPERTS = "변호사, 법무사, 노무사, 변리사, 세무사, 공인중개사"
+REST_WORKER = True   # 과제를 나눌 때 한 명은 빠진 것을 찾는 나머지 담당으로 둔다
 NOTICE = "이 자료는 상담 전에 보는 참고용 정리이며 법률 자문이 아닙니다. 결정하기 전에 출처를 확인하고 전문가와 상담하세요."
 
 
@@ -24,6 +25,7 @@ class Task(BaseModel):
     expert: Literal["변호사", "법무사", "노무사", "변리사", "세무사", "공인중개사", "그 밖"] = Field(
         description="대표 전문가. 모든 과제에 같은 전문가를 적는다")
     also: str = Field(description="함께 찾아갈 수 있는 다른 전문가. expert 가 '그 밖'이면 알맞은 곳. 없으면 빈 문자열")
+    rest: bool = Field(description="다른 과제에 들지 않은 것을 모두 살피는 나머지 담당이면 true, 아니면 false")
 
 
 class Plan(BaseModel):
@@ -34,8 +36,9 @@ def plan_prompt() -> str:
     return f"""너는 법률·행정 문제 상담소의 접수 실장이다. 손님의 상황을 읽고, 맞는 전문가를 정한 뒤 확인할 질문을 조사 담당에게 나눠 준다.
 - 대표 전문가를 한 명만 고른다: {EXPERTS}. 다른 전문가도 가능하면 also 에 함께 적는다.
 - 여섯 전문가 가운데 맞는 사람이 없으면 억지로 고르지 말고 '그 밖'으로 하고, also 에 알맞은 곳을 적는다.
-- 그 전문가가 확인할 질문별로 나눈다. 질문은 서로 겹치지 않게 하고 최대 {CFG.MAX_TASKS}개까지만 만든다.
-- 확인할 질문이 하나뿐이면 나누지 말고 과제를 하나만 만든다.
+- 그 전문가가 확인할 질문별로 나눈다. 가장 중요한 질문을 골라 서로 겹치지 않게 최대 {CFG.MAX_TASKS - 1}개까지 만들고 rest 는 false 로 한다.
+- 그다음 마지막 과제 하나를 '나머지 담당'에게 준다. rest 는 true 로 한다. brief 에는 앞의 질문에 들지 않은 것 가운데 손님이 직접 묻지 않았더라도 이 상황에서 챙겨야 할 권리, 받을 수 있는 지원, 놓치면 안 되는 기한, 조심할 위험을 떠오르는 대로 모두 적고, 여기에 적지 않은 것도 스스로 찾게 한다.
+- 확인할 질문이 하나뿐이면 나누지 말고 과제를 하나만 만든다. 이때는 나머지 담당을 두지 않고 rest 를 false 로 한다.
 - 법률 답을 미리 단정하지 않는다. 답은 조사 담당이 근거를 찾은 뒤에 낸다. brief 에는 알아볼 것만 적는다."""
 
 
@@ -65,9 +68,13 @@ class Result(BaseModel):
 def worker_prompt(task: dict) -> str:
     """모두 같은 일을 하고 맡은 질문만 다르다. 전문가의 관점은 메모에 적힌 대표 전문가를 따른다."""
     expert = task["also"] if task["expert"] == "그 밖" and task["also"] else task["expert"]
+    scope = (f"""- 너는 나머지 담당이다. 먼저 [다른 담당이 맡은 질문]을 보고, 이 상황에서 거기에 들지 않은 권리, 받을 수 있는 지원, 기한, 위험을 모두 떠올린다. [지시]에 없는 것도 찾는다.
+- {expert}의 관점에서 이 사람에게 중요한 것부터 조사한다. 다른 담당이 맡은 질문은 다루지 않는다.
+- answer 에는 찾은 것을 하나씩 나누어 적는다. 이때는 두세 문장보다 길어도 된다. 떠올렸지만 조사하지 못한 것은 missing 에 적는다."""
+             if task.get("rest") else f"- {expert}의 관점에서 맡은 질문만 조사한다. 다른 담당이 맡은 질문은 다루지 않는다.")
     return f"""너는 {expert} 사무실의 조사 담당이다. 법을 모르는 일반인이 상담 전에 읽을 참고 자료를 만든다.
-- {expert}의 관점에서 맡은 질문만 조사한다. 다른 담당이 맡은 질문은 다루지 않는다.
-- tavily_search 로 찾는다. 검색은 최대 {CFG.TOOL_BUDGET}번이다. 법 조항을 먼저 찾고, 그다음 실제 사례를 찾는다.
+{scope}
+- tavily_search 로 찾는다. 검색은 최대 {search_limit(task)}번이다. 법 조항을 먼저 찾고, 그다음 실제 사례를 찾는다.
 - 법 조항에는 법 이름과 몇 조인지를 꼭 적는다. url 에는 검색 결과에 나온 주소만 쓴다.
 - 찾지 못했거나 확실하지 않은 것은 지어내지 말고 missing 에 적는다.
 - 쉬운 말로 쓴다. "반드시 이긴다"처럼 결과를 장담하지 않는다."""
@@ -144,6 +151,7 @@ def render(inp: dict, results: list) -> str:
 SINGLE_PROMPT = f"""너는 혼자 일하는 법률·행정 문제 조사 담당이다. 법을 모르는 일반인이 상담 전에 읽을 참고 자료를 만든다.
 - 상황을 읽고 대표 전문가를 한 명 고른다: {EXPERTS}. 맞는 사람이 없으면 그 밖에 알맞은 곳을 적는다.
 - 그 전문가가 확인할 질문을 서로 겹치지 않게 정하고 모두 조사한다. 질문이 하나뿐이면 나누지 않는다.
+- 손님이 직접 묻지 않았더라도 이 상황에서 챙겨야 할 권리, 받을 수 있는 지원, 놓치면 안 되는 기한, 조심할 위험이 있으면 함께 조사한다.
 - tavily_search 로 법 조항을 먼저 찾고, 그다음 실제 사례를 찾는다.
 - 법 조항에는 법 이름과 몇 조인지를 꼭 적는다. url 에는 검색 결과에 나온 주소만 쓴다.
 - 찾지 못했거나 확실하지 않은 것은 지어내지 말고 missing 에 적는다. 쉬운 말로 쓰고 결과를 장담하지 않는다.
@@ -174,7 +182,8 @@ MOCK_ARGS = {"tavily_search": {"query": "연습용 검색"}}
 
 def mock_plan() -> list:
     """일부러 상한보다 2개 많이 만든다."""
-    return [{"title": f"연습 질문 {i + 1}", "brief": f"{i + 1}번 질문만 다룬다.", "expert": "변호사", "also": "법무사"}
+    return [{"title": f"연습 질문 {i + 1}", "brief": f"{i + 1}번 질문만 다룬다.", "expert": "변호사", "also": "법무사",
+             "rest": i == CFG.MAX_TASKS + 1}   # 맨 뒤의 나머지 담당은 잘리지 않아야 한다
             for i in range(CFG.MAX_TASKS + 2)]
 
 

@@ -13,6 +13,7 @@ DEFAULTS = {
     "SINGLE_MODEL": "claude-opus-5-6",  # 비교할 단일 에이전트
     "MAX_TASKS": 4,        # 과제 최대 개수 = 동시에 일하는 워커 수
     "TOOL_BUDGET": 4,      # 워커 한 명이 도구 하나를 부를 수 있는 최대 횟수
+    "REST_BUDGET": 8,      # 나머지 담당이 도구 하나를 부를 수 있는 최대 횟수
     "MAX_RETRIES": 1,      # 점검 뒤 다시 맡기는 최대 횟수
     "SEARCH_RESULTS": 5,   # 검색 한 번에 받는 결과 수
 }
@@ -100,6 +101,11 @@ def search_tool():
     return TavilySearch(max_results=CFG.SEARCH_RESULTS)
 
 
+def search_limit(task: dict) -> int:
+    """이 과제를 맡은 워커의 도구 횟수. 나머지 담당은 여러 가지를 살펴야 해서 더 많이 준다."""
+    return CFG.REST_BUDGET if task.get("rest") else CFG.TOOL_BUDGET
+
+
 def estimate(inp: dict, compare_runs: int = 0) -> dict:
     """최악의 경우 사용량(대략). 재시도와 토큰 수는 세지 않는다."""
     before = _flags["mock"]
@@ -109,9 +115,12 @@ def estimate(inp: dict, compare_runs: int = 0) -> dict:
     finally:
         use_mock(before)
     workers = CFG.MAX_TASKS * (1 + CFG.MAX_RETRIES)
-    calls = workers * CFG.TOOL_BUDGET * len(tools)
+    per_round = CFG.MAX_TASKS * CFG.TOOL_BUDGET
+    if getattr(topic(), "REST_WORKER", False):   # 한 명은 나머지 담당이라 횟수가 다르다
+        per_round += CFG.REST_BUDGET - CFG.TOOL_BUDGET
+    calls = per_round * (1 + CFG.MAX_RETRIES) * len(tools)
     llm = 2 + CFG.MAX_RETRIES + workers + calls
-    searches = workers * CFG.TOOL_BUDGET if "tavily_search" in tools else 0
+    searches = per_round * (1 + CFG.MAX_RETRIES) if "tavily_search" in tools else 0
     if compare_runs:   # 단일 에이전트는 팀이 쓴 만큼 도구를 쓴다
         return {"search": searches * 2 * compare_runs, "llm": (llm + calls + 1) * compare_runs}
     return {"search": searches, "llm": llm}
