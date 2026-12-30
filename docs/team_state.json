@@ -1,9 +1,7 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T14:58:43+09:00",
-    "last_added": [
-      "T021"
-    ]
+    "updated_at": "2026-12-30T15:09:42+09:00",
+    "last_added": []
   },
   "project": {
     "name": "나만의 에이전트 팀",
@@ -321,9 +319,9 @@
     ]
   },
   "config": {
-    "LEAD_MODEL": "claude-opus-5-6",
-    "WORKER_MODEL": "claude-opus-5-6",
-    "SINGLE_MODEL": "claude-opus-5-6",
+    "LEAD_MODEL": "gpt-5.6-terra",
+    "WORKER_MODEL": "gpt-5.6-terra",
+    "SINGLE_MODEL": "gpt-5.6-terra",
     "MAX_TASKS": 4,
     "TOOL_BUDGET": 4,
     "MAX_RETRIES": 1,
@@ -1093,6 +1091,32 @@
       "diff_summary": "네 명 가운데 한 명을 검색을 8번까지 쓰는 ‘나머지 담당’으로 바꿈",
       "id": "C008",
       "timestamp": "2026-12-30T14:48:12+09:00"
+    },
+    {
+      "status": "applied",
+      "interview_qa": {
+        "question": "새 키도 Claude 사용 한도에 막힘. 예전 비교로 마무리할까요, 키를 다시 만들까요, GPT로 바꿀까요?",
+        "answer": "GPT 걸로 하자."
+      },
+      "affected_files": [
+        "config.py",
+        "requirements.txt",
+        ".env.example",
+        "docs/team_state.json"
+      ],
+      "affected_nodes": [
+        "plan",
+        "worker",
+        "review",
+        "synthesize"
+      ],
+      "phase": "P5",
+      "reason": "키가 속한 Claude 작업 공간의 사용 한도가 다 차 더 돌릴 수 없어 사용자가 GPT로 바꾸기로 함. 모든 역할을 같은 모델로 맞추는 원칙은 그대로 두어 AI가 gpt-5.6-terra로 통일함",
+      "before": "모든 역할이 claude-opus-5-6",
+      "after": "모든 역할이 gpt-5.6-terra. 모델 이름이 claude로 시작하면 Claude로 연결",
+      "diff_summary": "모델을 GPT로 바꾸고 .env.example에 OPENAI_API_KEY 자리를 더함. Claude로 돌린 결과와 섞지 않고 세 상황을 처음부터 다시 비교해야 함",
+      "id": "C009",
+      "timestamp": "2026-12-30T15:07:02+09:00"
     }
   ],
   "test_results": [
@@ -1305,6 +1329,16 @@
       "limitations": "코드 오류가 아니라 Claude Console 작업 공간의 사용 한도. 앞서 끝난 새 구조의 B 1번은 그대로 남아 있음",
       "id": "T021",
       "timestamp": "2026-12-30T14:58:43+09:00"
+    },
+    {
+      "phase": "P5",
+      "command": "python compare.py --input A --runs 2 --yes (키를 바꾼 뒤)",
+      "mode": "live",
+      "result": "failure",
+      "summary": "A의 첫 기획 호출에서 같은 오류로 멈춤. 400 You have reached your specified workspace API usage limits",
+      "limitations": "A, B, C 모두 실행되지 않음. 코드 오류가 아니라 키가 속한 작업 공간의 사용 한도",
+      "id": "T022",
+      "timestamp": "2026-12-30T15:04:57+09:00"
     }
   ],
   "notes": [
@@ -1629,6 +1663,27 @@
       "reason": "사용자의 말: “실업급여까지 다루는 게 더 도움이 되지.” 법 조항은 팀이 31개로 단일 15개보다 많았지만 필요한 질문이 빠졌다. 예측(팀)과 달랐다. 두 번째 실행에서는 팀도 실업급여를 다뤘다",
       "id": "N046",
       "timestamp": "2026-12-30T14:35:44+09:00"
+    },
+    {
+      "phase": "P5",
+      "choice": "사용자가 처음부터 원했던 구조를 다시 설명함: 코디네이터가 먼저 담당 부서(법무, 부동산, 노무 등)를 정하고, 그 부서가 다시 일을 워커에게 나눠 자료를 모음",
+      "reason": "사용자의 말: “나는 이런 식으로 가기를 원했었거든.” 지금 코드는 전문가를 정하는 일과 나누는 일을 코디네이터가 한 번에 한다. 아직 바꾸기로 정하지는 않음",
+      "id": "N047",
+      "timestamp": "2026-12-30T14:59:29+09:00"
+    },
+    {
+      "phase": "P5",
+      "choice": "‘코디네이터 → 부서 → 담당’ 구조는 뒤로 미루고, 지금 구조(핵심 3명 + 나머지 담당 1명)로 비교를 마저 돌림",
+      "reason": "오늘 마칠 시간이 한 시간도 남지 않아 AI가 미루기를 추천했고 사용자가 “바로 돌려줘.”라고 정함. 보고서의 다음에 고칠 점에 적는다",
+      "id": "N048",
+      "timestamp": "2026-12-30T15:04:22+09:00"
+    },
+    {
+      "phase": "P5",
+      "choice": "GitHub에는 공개 저장소로 올리기로 함",
+      "reason": "사용자의 말: “그래. 공개 저장소를 정하자.” 채점자가 주소만으로 볼 수 있다는 추천을 받아들임. 실제로 올리는 승인은 파일 목록을 보여 준 뒤 따로 받는다",
+      "id": "N049",
+      "timestamp": "2026-12-30T15:05:22+09:00"
     }
   ],
   "learning_log": [
@@ -1766,8 +1821,8 @@
   "blockers": [
     {
       "id": "BL1",
-      "text": "Claude Console 작업 공간의 사용 한도에 닿아 실제 실행이 멈춤. 2027-01-01 09:00(한국 시간)에 풀리거나, 사용자가 Console에서 한도를 올리면 이어 할 수 있음. 새 팀 구조로 남은 실행: A 2번, B 1번, C 2번",
-      "status": "open"
+      "text": "새 키로도 같은 작업 공간 사용 한도 오류가 남(15:04). 키가 어느 작업 공간의 것인지, 그 작업 공간의 한도가 얼마인지 Console에서 확인해야 함. 남은 실행: A 2번, B 1번, C 2번",
+      "status": "resolved"
     }
   ],
   "next_questions": [
@@ -1851,7 +1906,7 @@
       "recommendation": "기본값으로 시작해 실제 결과를 보고 바꾼다",
       "reason": "판단은 코디네이터가, 양이 많은 일은 워커가 합니다. 워커의 결과가 부족하면 그때 모델을 올립니다.",
       "status": "answered",
-      "answer": "모두 같은 모델. Claude Opus 5.6"
+      "answer": "모두 같은 모델. Claude Opus 5.6 → 12월 30일에 모두 GPT(gpt-5.6-terra)로 바꿈 (C009)"
     },
     {
       "id": "Q07",
@@ -1892,7 +1947,7 @@
       "recommendation": "한 모델로 맞춘 비교가 가장 엄격하다. 비용이 부담되면 기본값을 쓰고 보고서에 조건을 밝힌다",
       "reason": "채점 기준에 ‘같은 모델’이 있습니다. 팀이 모델 두 개를 섞어 쓰면 차이가 구조 때문인지 모델 때문인지 가르기 어렵습니다.",
       "status": "answered",
-      "answer": "팀의 모든 역할과 단일 에이전트를 Claude Opus 5.6 한 모델로 맞춘다"
+      "answer": "팀의 모든 역할과 단일 에이전트를 Claude Opus 5.6 한 모델로 맞춘다 → 12월 30일에 모두 GPT(gpt-5.6-terra)로 바꿈 (C009)"
     },
     {
       "id": "Q10",
@@ -1930,8 +1985,8 @@
       ],
       "recommendation": "공개 저장소",
       "reason": "채점자가 바로 볼 수 있습니다. 올리기 전에 입력 데이터에 개인 정보나 공개하면 안 되는 문서가 없는지 확인합니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "공개 저장소. 이름은 추천한 legal-help-agent-team으로 하고, 올리기 전에 파일 목록과 함께 다시 확인한다"
     },
     {
       "id": "Q13",
@@ -1959,7 +2014,7 @@
       "recommendation": "한 회사 모델로 모두 맞춘다",
       "reason": "채점 기준에 ‘같은 모델’이 있어 섞어 쓰면 차이가 구조 때문인지 모델 때문인지 가르기 어렵습니다. 이 질문의 답에 따라 필요한 키와 패키지가 정해집니다.",
       "status": "answered",
-      "answer": "팀과 단일 에이전트를 모두 Claude로 맞춘다. OpenAI는 쓰지 않는다"
+      "answer": "팀과 단일 에이전트를 모두 Claude로 맞춘다. OpenAI는 쓰지 않는다 → 12월 30일에 모두 GPT(gpt-5.6-terra)로 바꿈 (C009)"
     },
     {
       "id": "Q15",

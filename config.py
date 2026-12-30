@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent
 DEFAULTS = {
-    "LEAD_MODEL": "claude-opus-5-6",    # 코디네이터
-    "WORKER_MODEL": "claude-opus-5-6",  # 워커. 공정한 비교를 위해 모두 같은 모델을 쓴다
-    "SINGLE_MODEL": "claude-opus-5-6",  # 비교할 단일 에이전트
+    "LEAD_MODEL": "gpt-5.6-terra",    # 코디네이터
+    "WORKER_MODEL": "gpt-5.6-terra",  # 워커. 공정한 비교를 위해 모두 같은 모델을 쓴다
+    "SINGLE_MODEL": "gpt-5.6-terra",  # 비교할 단일 에이전트
     "MAX_TASKS": 4,        # 과제 최대 개수 = 동시에 일하는 워커 수
     "TOOL_BUDGET": 4,      # 워커 한 명이 도구 하나를 부를 수 있는 최대 횟수
     "REST_BUDGET": 8,      # 나머지 담당이 도구 하나를 부를 수 있는 최대 횟수
@@ -63,20 +63,27 @@ def _chat(model: str):
     if _flags["mock"]:
         from mock import MockChat
         return MockChat()
+    load_env()
+    if not model.startswith("claude"):
+        from langchain_openai import ChatOpenAI
+        # gpt-5.6 모델은 Responses API 로 불러야 추론과 도구 호출을 함께 쓸 수 있다
+        return ChatOpenAI(model=model, use_responses_api=True, timeout=300, max_retries=3)
     from langchain_anthropic import ChatAnthropic
 
     class Claude(ChatAnthropic):
         """새 Claude 모델은 도구를 강제로 부르게 하면 거부한다. 그래서 정해진 칸은 도구가 아니라 구조화 출력으로 받는다."""
         def with_structured_output(self, schema, *, method="json_schema", **kwargs):
             return super().with_structured_output(schema, method=method, **kwargs)
-    load_env()
     return Claude(model=model, max_tokens=16000, timeout=300, max_retries=3)
 
 
 def answer_format(schema):
     """에이전트의 마지막 답을 정해진 칸으로 받는 방법. 가짜 모델은 도구 방식만 흉내 낼 수 있어 연습 모드에서만 다르다."""
     from langchain.agents.structured_output import ProviderStrategy, ToolStrategy
-    return ToolStrategy(schema) if _flags["mock"] else ProviderStrategy(schema)
+    if _flags["mock"]:
+        return ToolStrategy(schema)
+    # GPT는 엄격하게 받겠다고 해야 칸이 빠지지 않는다. Claude는 늘 정해진 칸을 지킨다
+    return ProviderStrategy(schema, strict=None if CFG.WORKER_MODEL.startswith("claude") else True)
 
 
 def lead():
@@ -128,5 +135,6 @@ def estimate(inp: dict, compare_runs: int = 0) -> dict:
 
 def missing_keys(need: dict) -> list:
     load_env()
-    keys = ["ANTHROPIC_API_KEY"] + (["TAVILY_API_KEY"] if need["search"] else [])
+    models = (CFG.LEAD_MODEL, CFG.WORKER_MODEL, CFG.SINGLE_MODEL)
+    keys = sorted({"ANTHROPIC_API_KEY" if m.startswith("claude") else "OPENAI_API_KEY" for m in models}) + (["TAVILY_API_KEY"] if need["search"] else [])
     return [k for k in keys if not os.environ.get(k)]
