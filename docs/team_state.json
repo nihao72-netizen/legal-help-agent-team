@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T12:19:27+09:00",
+    "updated_at": "2026-12-30T12:41:20+09:00",
     "last_added": [
-      "L005"
+      "L008"
     ]
   },
   "project": {
@@ -54,7 +54,7 @@
         "id": "returns",
         "label": "워커가 돌려주는 것",
         "example": "시간대별 일정(장소, 시작과 끝 시각, 예상 비용, 출처 주소)과 찾지 못한 점",
-        "value": "정해진 다섯 칸: 참고할 답(쉬운 말로 두세 문장), 법 조항(법 이름, 조, 요지, 출처 주소), 실제 사례(요약, 출처 주소), 준비물과 기한, 찾지 못한 점"
+        "value": "정해진 다섯 칸: 참고할 답(쉬운 말로 두세 문장), 법 조항(법 이름, 조, 요지, 출처 주소), 실제 사례(요약, 출처 주소), 준비물과 기한, 찾지 못한 점. 여기에 맡은 질문 제목과 전문가 이름을 메모에서 옮겨 함께 적음"
       },
       {
         "id": "limits",
@@ -321,9 +321,9 @@
     ]
   },
   "config": {
-    "LEAD_MODEL": "gpt-5.6-terra",
-    "WORKER_MODEL": "gpt-5.6-luna",
-    "SINGLE_MODEL": "gpt-5.6-terra",
+    "LEAD_MODEL": "claude-opus-5-6",
+    "WORKER_MODEL": "claude-opus-5-6",
+    "SINGLE_MODEL": "claude-opus-5-6",
     "MAX_TASKS": 4,
     "TOOL_BUDGET": 4,
     "MAX_RETRIES": 1,
@@ -480,7 +480,7 @@
     {
       "id": "P3",
       "title": "에이전트 팀 만들기",
-      "status": "pending",
+      "status": "done",
       "notebook": "3단계",
       "goals": [
         "워커 한 명의 실패가 전체를 멈추지 않게 한다",
@@ -490,46 +490,47 @@
         {
           "id": "P3-1",
           "text": "개념 설명을 듣고 궁금한 점을 물었다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-2",
           "text": "TODO 3-1: 한 명이 실패해도 나머지를 살린다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-3",
           "text": "TODO 3-2: 워커가 한 일을 기록한다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-4",
           "text": "topic.py를 분업 표대로 바꾸고 표와 한 줄씩 대조했다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-5",
           "text": "연습 테스트가 통과했다",
-          "done": false,
+          "done": true,
           "auto": "test"
         },
         {
           "id": "P3-6",
           "text": "실험: 과제 수나 도구 횟수를 바꾸면 무엇이 달라지는지 예측하고 확인했다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-7",
           "text": "실제 API로 입력 하나를 실행했거나, 미룬 이유를 기록했다",
-          "done": false
+          "done": true
         },
         {
           "id": "P3-8",
           "text": "이해 확인 질문에 내 말로 답했다",
-          "done": false
+          "done": true
         }
       ],
-      "needs_note": true
+      "needs_note": true,
+      "approval": "“삼 단계로 가자.” (3단계로 넘어가도 되는지 묻는 승인 요청에 대한 답)"
     },
     {
       "id": "P4",
@@ -818,49 +819,49 @@
       "path": "topic.py",
       "role": "내 주제: 프롬프트, 형식, 도구, 점검 기준, 지표",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "graph.py",
       "role": "기획과 워커 노드, 전체 연결",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "state.py",
       "role": "노드끼리 주고받는 데이터",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "config.py",
       "role": "설정값과 모델 연결",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "mock.py",
       "role": "API 없이 쓰는 가짜 모델과 검색",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "run.py",
       "role": "터미널에서 팀 실행",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "tests/fake_topic.py",
       "role": "팀 구조를 시험할 때 쓰는 작은 주제",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "tests/test_phase3.py",
       "role": "3단계 확인",
       "phase": "P3",
-      "status": "planned"
+      "status": "done"
     },
     {
       "path": "review.py",
@@ -975,6 +976,75 @@
       "diff_summary": "Claude API 키 자리를 추가하고, 어디에 쓸지는 3단계 질문(Q14)으로 남김",
       "id": "C003",
       "timestamp": "2026-12-30T12:10:26+09:00"
+    },
+    {
+      "status": "applied",
+      "interview_qa": {
+        "question": "표대로 옮겨진 것 같은지, 질문 제목과 전문가 이름을 더 받아도 괜찮은지?",
+        "answer": "응, 맞아."
+      },
+      "affected_files": [
+        "docs/team_state.json",
+        "topic.py"
+      ],
+      "affected_nodes": [
+        "worker"
+      ],
+      "phase": "P3",
+      "reason": "결과물에 어느 질문의 답이고 누구를 찾아갈지 보여 주려면 필요하다",
+      "before": "워커가 돌려주는 것은 다섯 칸",
+      "after": "다섯 칸에 맡은 질문 제목과 전문가 이름을 더함",
+      "diff_summary": "분업 표의 ‘워커가 돌려주는 것’에 질문 제목과 전문가 이름을 더함",
+      "id": "C004",
+      "timestamp": "2026-12-30T12:27:16+09:00"
+    },
+    {
+      "status": "applied",
+      "interview_qa": {
+        "question": "어느 회사의 AI로 팀을 만들까요? 검색은 Tavily로 할까요?",
+        "answer": "그래. 네가 처음에 추천한 클라우드 플러스 태블릿로 하고 클라우드 플러스 태블릿을 하자. (음성 인식. Claude와 Tavily로 이해함)"
+      },
+      "affected_files": [
+        "config.py",
+        "graph.py",
+        "requirements.txt",
+        ".env.example"
+      ],
+      "affected_nodes": [
+        "plan",
+        "worker"
+      ],
+      "phase": "P3",
+      "reason": "사용자가 Claude를 쓰기로 함. Opus 5.6과 Sonnet 5.6은 도구를 강제로 부르게 하면 요청을 거부하므로, 결과를 정해진 칸으로 받는 방식도 바꿔야 했다",
+      "before": "ChatOpenAI로 연결하고 도구 강제 호출로 결과를 받음. OPENAI_API_KEY 필요",
+      "after": "ChatAnthropic으로 연결하고 Claude의 구조화 출력으로 결과를 받음. ANTHROPIC_API_KEY 필요. 연습 모드는 그대로",
+      "diff_summary": "모델 연결을 OpenAI에서 Claude로 바꾸고, OpenAI 패키지와 키 자리를 뺌. 네트워크 없이 흉내 낸 응답으로만 확인했고 실제 API로는 아직 확인하지 않음. 5단계의 baseline.py도 같은 방식으로 고쳐야 함",
+      "id": "C005",
+      "timestamp": "2026-12-30T12:37:08+09:00"
+    },
+    {
+      "status": "applied",
+      "interview_qa": {
+        "question": "어떤 Claude 모델을 쓸까요? 모두 Opus 5.6으로 할까요?",
+        "answer": "오퍼스 5.6으로 하자."
+      },
+      "affected_files": [
+        "config.py",
+        "docs/team_state.json"
+      ],
+      "affected_nodes": [
+        "plan",
+        "worker",
+        "review",
+        "synthesize"
+      ],
+      "phase": "P3",
+      "reason": "법률 정보는 틀리면 곤란해 가장 똑똑한 모델을 고르고, 모두 같은 모델로 맞춰야 차이가 구조 때문인지 알 수 있다. 5단계에서 실제 비용을 보고 바꿀 수 있다",
+      "before": "코디네이터와 단일 에이전트는 gpt-5.6-terra, 워커는 gpt-5.6-luna",
+      "after": "모두 claude-opus-5-6",
+      "diff_summary": "모든 역할의 모델을 Claude Opus 5.6으로 맞춤",
+      "id": "C006",
+      "timestamp": "2026-12-30T12:38:22+09:00"
     }
   ],
   "test_results": [
@@ -997,6 +1067,56 @@
       "limitations": "빠진 것이 없는지만 확인했다. 내용이 좋은지는 사람이 판단한다.",
       "id": "T002",
       "timestamp": "2026-12-30T12:14:29+09:00"
+    },
+    {
+      "phase": "P3",
+      "command": "python -m unittest tests.test_phase3",
+      "mode": "mock",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "가짜 모델과 가짜 검색으로 확인했다. 실제 결과의 품질은 알 수 없다.",
+      "id": "T003",
+      "timestamp": "2026-12-30T12:26:02+09:00"
+    },
+    {
+      "phase": "P2",
+      "command": "python -m unittest tests.test_phase2",
+      "mode": "check",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "빠진 것이 없는지만 확인했다. 내용이 좋은지는 사람이 판단한다.",
+      "id": "T004",
+      "timestamp": "2026-12-30T12:27:17+09:00"
+    },
+    {
+      "phase": "P3",
+      "command": "python -m unittest tests.test_phase3",
+      "mode": "mock",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "가짜 모델과 가짜 검색으로 확인했다. 실제 결과의 품질은 알 수 없다.",
+      "id": "T005",
+      "timestamp": "2026-12-30T12:36:39+09:00"
+    },
+    {
+      "phase": "P3",
+      "command": "python -m unittest tests.test_phase3",
+      "mode": "mock",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "가짜 모델과 가짜 검색으로 확인했다. 실제 결과의 품질은 알 수 없다.",
+      "id": "T006",
+      "timestamp": "2026-12-30T12:38:25+09:00"
+    },
+    {
+      "phase": "P3",
+      "command": "python -m unittest tests.test_phase3",
+      "mode": "mock",
+      "result": "success",
+      "summary": "OK",
+      "limitations": "가짜 모델과 가짜 검색으로 확인했다. 실제 결과의 품질은 알 수 없다.",
+      "id": "T007",
+      "timestamp": "2026-12-30T12:41:20+09:00"
     }
   ],
   "notes": [
@@ -1139,6 +1259,62 @@
       "reason": "사용자의 말: “일단 확정하고 나중에 문제가 생기면 그때 추가하자.” 실제로 돌려 보고 문제가 보이면 이력을 남기고 고침",
       "id": "N020",
       "timestamp": "2026-12-30T12:15:48+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "워커의 오류를 그 워커의 기록에만 남기고 나머지는 계속하게 함. 받은 지시, 토큰, 시작과 끝 시각도 기록함",
+      "reason": "동시에 여러 번 검색과 모델을 부르면 하나쯤 실패하기 쉽고, 기록이 있어야 어느 워커의 문제인지 찾을 수 있다. 학습 방식이 ‘빠르게’라 AI가 채움",
+      "id": "N021",
+      "timestamp": "2026-12-30T12:21:03+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "코디네이터 지시 다섯 가지: 대표 전문가 한 명과 함께 가능한 전문가를 적기, 맞는 전문가가 없으면 ‘그 밖’, 겹치지 않게 최대 4개 질문으로 나누기, 질문이 하나면 나누지 않기, 법률 답을 미리 단정하지 않기",
+      "reason": "사용자가 “네가 알려줘.”라고 해서 AI가 앞서 정한 내용을 모아 초안을 만들었고, 사용자가 “그렇게 하자.”라고 정함",
+      "id": "N022",
+      "timestamp": "2026-12-30T12:24:17+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "조사 담당 지시 다섯 가지: 전문가의 관점에서 맡은 질문만 조사, 검색은 최대 4번이고 법 조항부터, 법 이름과 조 번호와 검색에서 나온 주소만, 못 찾으면 ‘찾지 못한 점’에 적기, 쉬운 말로 쓰고 장담하지 않기",
+      "reason": "AI가 앞서 정한 내용을 모아 만든 초안을 사용자가 “이 5가지로 하자.”라고 정함",
+      "id": "N023",
+      "timestamp": "2026-12-30T12:26:16+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "워커의 결과에 다섯 칸 말고 질문 제목과 전문가 이름도 함께 받음",
+      "reason": "결과물에 어느 질문의 답이고 누구를 찾아갈지 보여 주려면 필요하다. 워커가 메모에서 받은 값을 옮겨 적는 칸이다",
+      "id": "N024",
+      "timestamp": "2026-12-30T12:26:16+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "과제 상한 4개를 그대로 유지함",
+      "reason": "연습 모드에서 상한을 2로 줄이니 검색은 16번에서 8번으로 줄었지만 나머지 질문이 알림 없이 버려졌다. 입력 A의 세 갈래를 담으려면 여유가 필요하다",
+      "id": "N025",
+      "timestamp": "2026-12-30T12:29:25+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "실제 API 실행을 5단계까지 미룸",
+      "reason": "사용자가 “지금 5단계까지 미루자.”라고 정함. 이유는 따로 말하지 않았고, 아직 .env 에 키가 없는 상태다. 그래서 지시문이 실제 AI에서 잘 통하는지는 아직 확인하지 못했으며, 5단계 비교 전에 입력 하나로 먼저 확인해야 한다",
+      "id": "N026",
+      "timestamp": "2026-12-30T12:30:28+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "팀과 단일 에이전트의 모델을 모두 Claude로 정함",
+      "reason": "사용자가 가진 Claude 키를 쓰고 싶어 하고, 한 회사 모델로 맞춰야 차이가 구조 때문인지 알 수 있다",
+      "id": "N027",
+      "timestamp": "2026-12-30T12:34:24+09:00"
+    },
+    {
+      "phase": "P3",
+      "choice": "웹 검색은 Tavily로 함",
+      "reason": "Claude API에도 웹 검색 도구가 있지만 1,000번에 10달러이고 검색 횟수와 출처를 세는 코드를 새로 짜야 한다. Tavily는 매달 무료 크레딧이 있고 준비된 코드가 워커마다 횟수를 세고 막는다. AI의 추천을 사용자가 받아들임",
+      "id": "N028",
+      "timestamp": "2026-12-30T12:37:08+09:00"
     }
   ],
   "learning_log": [
@@ -1191,6 +1367,36 @@
       "review_later": true,
       "id": "L005",
       "timestamp": "2026-12-30T12:19:27+09:00"
+    },
+    {
+      "phase": "P3",
+      "concept": "상한과 비용",
+      "question": "담당 수의 상한만 4명에서 2명으로 줄이면 전체 검색은 몇 번이 될까? 나머지 질문은 어떻게 될까?",
+      "answer": "지금은 담당 최대 4명에 한 명당 최대 4번이라 전부 16번. 담당 수의 상한만 2명으로 줄이면 2, 4, 8, 8명이네?",
+      "confusion": "검색 횟수 8번은 맞힘. 나머지 질문이 버려진다는 점은 답하지 않아 결과를 보며 설명함. 도구 횟수를 1번으로 줄이는 두 번째 실험은 사용자가 “이 부분 패스하자.”라고 해서 하지 않음",
+      "review_later": false,
+      "id": "L006",
+      "timestamp": "2026-12-30T12:29:25+09:00"
+    },
+    {
+      "phase": "P3",
+      "concept": "실패 가두기",
+      "question": "담당 네 명 중 한 명이 인터넷 오류로 실패하면, 실패한 담당과 나머지 세 명의 결과는 어떻게 될까?",
+      "answer": "뻗은 결과는 어쩔 수 없이 못 받을 테고 조사 담당 3명꼴로 해야 되지 않나?",
+      "confusion": "나머지 세 명의 결과로 계속한다는 점을 맞힘. 실패한 담당의 오류가 기록에 남고 4단계에서 한 번 다시 맡긴다는 점은 설명함",
+      "review_later": false,
+      "id": "L007",
+      "timestamp": "2026-12-30T12:40:25+09:00"
+    },
+    {
+      "phase": "P3",
+      "concept": "코드로 막기",
+      "question": "지시문에 검색은 최대 4번이라고 적었는데 왜 코드로 또 막을까?",
+      "answer": "그러니까 말로 하는 거는 구속력이 없으니까 코드에 적어놔야 정확하게 지켜질 수 있어서",
+      "confusion": "없음",
+      "review_later": false,
+      "id": "L008",
+      "timestamp": "2026-12-30T12:41:20+09:00"
     }
   ],
   "blockers": [],
@@ -1261,8 +1467,8 @@
       ],
       "recommendation": "단계마다 연습 모드로 확인한 뒤 입력 하나로 실제로 실행한다",
       "reason": "프롬프트의 문제는 연습 모드로 알 수 없습니다. 비교까지 미루면 한꺼번에 고쳐야 하고 비용도 더 듭니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "5단계의 비교부터 쓴다"
     },
     {
       "id": "Q06",
@@ -1274,8 +1480,8 @@
       ],
       "recommendation": "기본값으로 시작해 실제 결과를 보고 바꾼다",
       "reason": "판단은 코디네이터가, 양이 많은 일은 워커가 합니다. 워커의 결과가 부족하면 그때 모델을 올립니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "모두 같은 모델. Claude Opus 5.6"
     },
     {
       "id": "Q07",
@@ -1315,8 +1521,8 @@
       ],
       "recommendation": "한 모델로 맞춘 비교가 가장 엄격하다. 비용이 부담되면 기본값을 쓰고 보고서에 조건을 밝힌다",
       "reason": "채점 기준에 ‘같은 모델’이 있습니다. 팀이 모델 두 개를 섞어 쓰면 차이가 구조 때문인지 모델 때문인지 가르기 어렵습니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "팀의 모든 역할과 단일 에이전트를 Claude Opus 5.6 한 모델로 맞춘다"
     },
     {
       "id": "Q10",
@@ -1382,8 +1588,21 @@
       ],
       "recommendation": "한 회사 모델로 모두 맞춘다",
       "reason": "채점 기준에 ‘같은 모델’이 있어 섞어 쓰면 차이가 구조 때문인지 모델 때문인지 가르기 어렵습니다. 이 질문의 답에 따라 필요한 키와 패키지가 정해집니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "팀과 단일 에이전트를 모두 Claude로 맞춘다. OpenAI는 쓰지 않는다"
+    },
+    {
+      "id": "Q15",
+      "phase": "P3",
+      "question": "웹 검색은 무엇으로 할까요?",
+      "options": [
+        "Tavily",
+        "Claude API에 들어 있는 웹 검색"
+      ],
+      "recommendation": "Tavily",
+      "reason": "매달 무료 사용량이 있고, 준비된 코드가 워커마다 검색 횟수를 세고 막아 준다.",
+      "status": "answered",
+      "answer": "Tavily. 모델은 Claude, 웹 검색은 Tavily를 쓴다"
     }
   ],
   "concepts": [
