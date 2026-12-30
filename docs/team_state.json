@@ -1,13 +1,15 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T11:35:52+09:00",
-    "last_added": []
+    "updated_at": "2026-12-30T11:42:55+09:00",
+    "last_added": [
+      "N002"
+    ]
   },
   "project": {
     "name": "나만의 에이전트 팀",
     "guide": "코디&워커 에이전트_학습용.md",
     "source": "딥리서치 에이전트 만들기 [프로젝트].ipynb",
-    "learning_mode": "",
+    "learning_mode": "빠르게",
     "started_at": "2026-12-30T11:35:52+09:00"
   },
   "design": {
@@ -361,7 +363,7 @@
     {
       "id": "P0",
       "title": "폴더와 도구 준비",
-      "status": "in_progress",
+      "status": "done",
       "notebook": "[실습 프로젝트] 나만의 에이전트 팀 만들기",
       "goals": [
         "프로젝트가 무엇을 확인하려는지 안다",
@@ -371,17 +373,17 @@
         {
           "id": "P0-1",
           "text": "기본 파일을 만들고 상태 파일 검사를 통과했다",
-          "done": false
+          "done": true
         },
         {
           "id": "P0-2",
           "text": "대시보드를 브라우저에서 열고 채점 기준을 읽었다",
-          "done": false
+          "done": true
         },
         {
           "id": "P0-3",
           "text": "학습 방식을 정했다",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -915,7 +917,22 @@
   ],
   "changelog": [],
   "test_results": [],
-  "notes": [],
+  "notes": [
+    {
+      "phase": "P0",
+      "choice": "학습 방식을 ‘빠르게’로 정함",
+      "reason": "사용자가 음성으로 “빠르게, 빠르게”라고 답함. 이유는 따로 말하지 않음",
+      "id": "N001",
+      "timestamp": "2026-12-30T11:42:00+09:00"
+    },
+    {
+      "phase": "P0",
+      "choice": "P0-2(채점 기준 읽기)를 완료로 표시함",
+      "reason": "다 읽었으면 승인해 달라는 요청에 사용자가 “다음 단계 승인.”이라고 답함. 읽었다는 말을 따로 하지는 않음",
+      "id": "N002",
+      "timestamp": "2026-12-30T11:42:55+09:00"
+    }
+  ],
   "learning_log": [],
   "blockers": [],
   "next_questions": [
@@ -930,8 +947,8 @@
       ],
       "recommendation": "직접 해 보기",
       "reason": "채울 곳이 모두 일곱 곳뿐이고, 결과를 설명하려면 이 부분을 이해해야 합니다.",
-      "status": "open",
-      "answer": ""
+      "status": "answered",
+      "answer": "빠르게"
     },
     {
       "id": "Q02",
