@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T15:43:35+09:00",
+    "updated_at": "2026-12-30T15:51:45+09:00",
     "last_added": [
-      "T028"
+      "N056"
     ]
   },
   "project": {
@@ -695,7 +695,7 @@
     {
       "id": "P7",
       "title": "보고서와 제출",
-      "status": "pending",
+      "status": "in_progress",
       "notebook": "3. 보고서 작성과 제출",
       "goals": [
         "설계와 결과를 근거와 함께 설명한다"
@@ -727,7 +727,8 @@
           "text": "LMS 과제 카드에 저장소 주소를 제출했다",
           "done": false
         }
-      ]
+      ],
+      "approval": "그래, 초안을 써줘. (7단계로 넘어가 보고서 초안을 쓸까요? 라는 승인 질문에 대한 답)"
     },
     {
       "id": "P8",
@@ -913,13 +914,13 @@
       "path": "REPORT.md",
       "role": "제출할 보고서",
       "phase": "P7",
-      "status": "planned"
+      "status": "in_progress"
     },
     {
       "path": "tests/test_phase7.py",
       "role": "제출 전 검사",
       "phase": "P7",
-      "status": "planned"
+      "status": "in_progress"
     }
   ],
   "changelog": [
@@ -1820,6 +1821,20 @@
       "reason": "사용자의 말: \"아니야, 괜찮아. 내가 그냥 막 적어봤어.\"",
       "id": "N054",
       "timestamp": "2026-12-30T15:41:10+09:00"
+    },
+    {
+      "phase": "P7",
+      "choice": "REPORT.md 초안을 AI가 기록에서 옮겨 씀. 임금 체불(B)의 GPT 결과 판단만 비워 둠",
+      "reason": "사용자의 말: \"그래, 초안을 써줘.\" 채점 기준 세 가지에 맞춤. B의 GPT 결과는 아직 사용자의 판단을 받지 않아 지어내지 않고 묻기로 함",
+      "id": "N055",
+      "timestamp": "2026-12-30T15:46:20+09:00"
+    },
+    {
+      "phase": "P7",
+      "choice": "상황 B(임금 체불, GPT)는 팀이 낫다고 판단",
+      "reason": "사용자의 말: \"그래, 그러면 팀이 낫네.\" 두 실행의 차이를 정리한 표를 보고 헷갈린다고 하여 음성 비서가 팀 쪽 의견을 먼저 말했고, 사용자가 동의함",
+      "id": "N056",
+      "timestamp": "2026-12-30T15:51:45+09:00"
     }
   ],
   "learning_log": [
