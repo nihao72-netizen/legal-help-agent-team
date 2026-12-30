@@ -1,0 +1,365 @@
+{
+ "kind": "single",
+ "mock": false,
+ "seconds": 77.6,
+ "config": {
+  "LEAD_MODEL": "gpt-5.6-terra",
+  "WORKER_MODEL": "gpt-5.6-terra",
+  "SINGLE_MODEL": "gpt-5.6-terra",
+  "MAX_TASKS": 4,
+  "TOOL_BUDGET": 4,
+  "REST_BUDGET": 8,
+  "MAX_RETRIES": 1,
+  "SEARCH_RESULTS": 5
+ },
+ "input": {
+  "id": "A",
+  "title": "전세 보증금 미반환",
+  "text": "전세 계약이 끝난 지 두 달이 지났는데 보증금 2억 원을 돌려받지 못했습니다. 다음 달에는 이사를 해야 합니다. 그런데 집주인이 이 집을 팔려고 합니다. 어떻게 해야 하고, 누구를 찾아가야 하나요?",
+  "params": {},
+  "human_split": [
+   "보증금을 돌려받는 방법",
+   "이사해도 내 권리가 지켜지는지",
+   "집이 팔리면 누구에게 받는지"
+  ],
+  "small": false
+ },
+ "results": [
+  {
+   "question": "다음 달 이사를 해야 하는데, 보증금을 못 받은 채 이사해도 권리를 지킬 수 있나요?",
+   "expert": "변호사",
+   "answer": "계약이 끝났고 보증금을 받지 못했다면 주택 소재지 관할 지방법원·지원 또는 시·군법원에 임차권등기명령을 신청할 수 있습니다. 핵심은 ‘신청’만이 아니라 임차권등기가 등기부에 완료된 뒤 이사·전출하는 것입니다. 완료 전에 점유를 풀거나 전입신고를 옮기면 기존 대항력·우선변제권을 잃을 위험이 있으므로, 이사 일정과 등기 완료 가능일을 변호사와 즉시 맞춰 보아야 합니다.",
+   "laws": [
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조 제1항·제4항",
+     "gist": "주택을 인도받고 전입신고를 마치면 다음 날부터 제3자에게 임대차를 주장할 수 있습니다. 이 요건을 갖춘 임차주택의 매수인은 원칙적으로 임대인의 지위를 승계합니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211"
+    },
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조의3 제1항·제5항·제8항",
+     "gist": "계약 종료 뒤 보증금을 받지 못한 임차인은 관할 법원에 임차권등기명령을 신청할 수 있습니다. 등기가 완료되면 이사나 전출 뒤에도 이미 가진 대항력과 우선변제권을 유지하며, 신청·등기 비용은 임대인에게 청구할 수 있습니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734081"
+    },
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조의2 제2항",
+     "gist": "대항요건과 확정일자를 갖춘 임차인은 경매나 공매가 되면 후순위 권리자나 일반 채권자보다 우선해 보증금을 받을 권리가 있습니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734145"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "대법원은 임차권등기 전에 임차인이 이미 주택 점유를 잃었다면, 뒤늦게 마친 임차권등기로는 매수인에게 임차권 효력을 주장할 수 없다고 판단했습니다. 이 사례는 이사 전에 등기 완료를 확인해야 한다는 점에서 현재 상황과 특히 유사합니다.",
+     "url": "https://www.law.go.kr/precInfoP.do?precSeq=605771"
+    },
+    {
+     "summary": "대법원은 임대차 종료 뒤 보증금을 받지 못한 경우에는 점유를 잃었더라도 임차권등기명령 자체는 신청할 수 있다고 보았습니다. 다만 이는 이미 잃은 대항력을 되살린다는 뜻은 아니므로, 현재처럼 아직 거주·전입 상태라면 먼저 권리를 보전하는 것이 중요합니다.",
+     "url": "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=612117"
+    }
+   ],
+   "prepare": [
+    "임대차계약서 원본과 확정일자 표시 부분",
+    "주민등록등본·초본(전입일과 주소변동 이력이 보이게 발급)",
+    "등기사항전부증명서(등기부): 지금 발급하고, 매매·근저당·압류 등 변동이 있는지 수시 확인",
+    "보증금 2억 원을 지급한 계좌이체 내역 또는 영수증",
+    "계약 종료일, 갱신거절·해지 통지, 보증금 반환 요구를 보여 주는 문자·카카오톡·내용증명·통화녹음 등",
+    "임차권등기명령을 신청한 뒤에도 등기 완료 전까지는 전출신고, 열쇠 반납, 짐의 완전 반출을 하지 않도록 이사계획 조정",
+    "집주인에게는 반환할 정확한 금액과 지급기한을 적은 내용증명을 보내고 발송·도달 자료 보관"
+   ],
+   "missing": "현재 전입신고와 실제 점유를 계속하고 있는지, 확정일자를 받았는지, 계약이 정말 종료되었는지 또는 묵시적으로 갱신됐는지 알 수 없습니다. 임차권등기명령의 실제 완료 시점도 법원 사건 사정에 따라 달라 다음 달 이사 전 완료를 장담할 수 없습니다."
+  },
+  {
+   "question": "집주인이 집을 팔면 누구에게 보증금을 받아야 하고, 매매를 막을 수 있나요?",
+   "expert": "변호사",
+   "answer": "집이 팔린다고 해서 보증금 반환 문제가 없어지는 것은 아닙니다. 주택 인도와 전입신고로 대항력을 갖춘 상태라면 매수인이 임대인의 지위를 승계하는 것이 원칙이지만, 기존 집주인에게 계속 반환책임을 묻고 싶다면 양도 사실을 안 뒤 상당한 기간 안에 이의를 표시해야 하는 문제가 생길 수 있습니다. 따라서 매매계약서나 새 소유자 정보가 확인되면, 누구를 상대로 반환청구·소송할지와 이의 통지 문구를 변호사에게 정해 달라고 하는 것이 안전합니다.",
+   "laws": [
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조 제1항·제4항",
+     "gist": "인도와 주민등록을 마친 임차인은 제3자에게 임대차를 주장할 수 있고, 임차주택의 매수인은 임대인의 지위를 승계하는 것으로 봅니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211"
+    },
+    {
+     "name": "주택임대차보호법",
+     "article": "제4조 제2항",
+     "gist": "계약기간이 끝나더라도 임차인이 보증금을 반환받을 때까지는 임대차관계가 계속되는 것으로 봅니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034486653"
+    },
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조의2 제2항·제3항",
+     "gist": "대항요건과 확정일자를 갖춘 임차인은 경매·공매에서 우선변제를 받을 수 있습니다. 다만 경매·공매로 보증금을 받는 경우에는 주택을 매수인에게 인도해야 합니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032588773"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "대법원은 대항요건을 갖춘 주택이 양도되면 매수인이 임대차의 권리·의무와 보증금 반환채무를 승계하고, 원래 임대인은 원칙적으로 책임을 면한다고 보았습니다. 다만 임차인이 승계를 원하지 않으면 양도 사실을 안 후 상당한 기간 안에 이의 제기를 하여 기존 임대인의 책임을 남길 수 있다고 판단했습니다.",
+     "url": "https://www.law.go.kr/precInfoP.do?mode=0&evtNo=2001%EB%8B%A464615"
+    },
+    {
+     "summary": "대법원은 대항력 있는 임차인이 매수인에게 임대차관계의 승계를 원하지 않는 경우 이의를 제기할 수 있다고 보았습니다. 현재처럼 계약이 끝난 뒤 매매가 예정된 상황에서는 이의 표시 여부가 반환청구 상대방에 영향을 줄 수 있다는 점에서 참고할 사례입니다.",
+     "url": "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=223417&vSct=2020%EB%82%9892045"
+    }
+   ],
+   "prepare": [
+    "최신 등기사항전부증명서를 발급하고 소유자, 근저당권·압류·가압류, 접수일자를 확인",
+    "집주인에게 매매계약 체결 여부, 매수인 성명·연락처, 소유권이전 예정일을 서면으로 문의",
+    "소유권이 이전되면 이전등기일과 새 소유자를 다시 확인하고, 변호사 검토 후 기존 임대인과 매수인에게 각각 보증금 반환·승계에 관한 통지를 발송",
+    "새 소유자나 중개인에게 ‘보증금 수령 전 퇴거·전출에 동의하지 않는다’는 입장을 문자 등 기록이 남는 방식으로 알림",
+    "매매를 이유로 새 계약서, 보증금 감액, 권리 포기, 임차권등기 말소 서류에 먼저 서명하지 않음"
+   ],
+   "missing": "아직 실제 매매계약이나 소유권이전등기가 이루어졌는지, 사용자가 전입·점유로 대항력을 취득했는지 확인되지 않았습니다. 매수인 승계를 원할지, 기존 집주인 책임을 유지할지는 집주인의 다른 재산, 등기부상 선순위 채권, 반환보증 가입 여부를 함께 보고 결정해야 합니다."
+  },
+  {
+   "question": "보증금 2억 원을 빨리 회수하기 위해 어떤 청구·지원 제도를 확인해야 하나요?",
+   "expert": "변호사",
+   "answer": "계약 종료 뒤 두 달 동안 받지 못했다면 반환청구를 서면으로 남기고, 협의가 안 되면 지급명령 또는 보증금반환청구소송과 그 뒤 강제집행을 검토할 단계입니다. 다만 임대인의 보증금 반환의무와 임차인의 주택 인도의무는 원칙적으로 맞교환 관계이므로, 이사 시에는 임차권등기와 열쇠 인도 시점까지 함께 설계해야 합니다. 전세보증금반환보증에 가입했다면 이미 보증사고 요건이 될 가능성이 있으니 HUG 등에 즉시 이행청구 요건과 서류를 확인해야 합니다.",
+   "laws": [
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조의2 제1항",
+     "gist": "보증금반환청구소송의 확정판결 등 집행할 수 있는 문서를 얻어 경매를 신청하는 경우, 임차인이 먼저 주택을 인도하거나 인도하겠다고 제공하는 것이 경매 개시의 요건은 아닙니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032588773"
+    },
+    {
+     "name": "주택임대차보호법",
+     "article": "제3조 제6항",
+     "gist": "주택이 매매나 경매 대상이 된 경우 임차인의 인도 의무와 임대인의 보증금 반환 의무에는 민법의 동시이행 원칙을 적용합니다.",
+     "url": "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211"
+    },
+    {
+     "name": "민법",
+     "article": "제536조",
+     "gist": "서로 맞교환으로 이행해야 할 의무가 있으면 상대방이 이행하거나 이행 제공을 할 때까지 자기 의무의 이행을 거절할 수 있다는 동시이행 원칙입니다.",
+     "url": "http://www.law.go.kr/precInfoP.do?precSeq=93527"
+    }
+   ],
+   "cases": [
+    {
+     "summary": "대법원은 계약 종료 뒤 임차인의 주택 명도 의무와 임대인의 보증금 반환 의무는 동시이행 관계라고 판시했습니다. 즉 임대인이 보증금을 반환하거나 실제로 지급할 준비를 제공하지 않았다면, 임차인이 계속 점유하는 것이 곧바로 불법점유가 되는 것은 아니라는 취지입니다.",
+     "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=197934"
+    },
+    {
+     "summary": "대법원은 임차권등기명령이 대항력·우선변제권을 취득하거나 유지하는 담보 기능을 가진다고 설명했습니다. 다만 임차권등기 자체만으로 보증금 반환채권의 소멸시효 중단이나 강제집행 보전까지 모두 해결되는 것은 아니므로 반환청구 절차는 별도로 검토해야 합니다.",
+     "url": "https://www.law.go.kr/precInfoP.do?precSeq=207484"
+    }
+   ],
+   "prepare": [
+    "내용증명에 계약 종료일, 보증금 2억 원, 반환 요구일, 지급 계좌, 기한을 적고 집주인에게 발송",
+    "집주인이 반환하지 않는 이유, 지급 약속일, 매매 진행 발언을 녹음·문자 등으로 보존",
+    "전세보증금반환보증(HUG·HF·SGI 등) 가입증서 또는 대출약정서를 찾아 보증기관·보증번호를 확인하고 즉시 사고접수·이행청구 가능 여부 문의",
+    "HUG 반환보증 가입자라면 계약 종료 뒤 임대인이 보증금을 반환하지 않을 때 공사가 반환을 책임지는 상품이며, 국토교통부 안내상 보증채무이행 청구 접수 뒤 1개월 이내 이행을 안내하고 있으나 실제 지급은 개별 보증약관과 심사 요건을 확인해야 함",
+    "지급명령 또는 보증금반환소송 상담을 위해 계약서, 확정일자, 전입자료, 입금내역, 내용증명, 등기부, 집주인과의 대화자료를 시간순으로 정리",
+    "집주인이 협의에 응할 가능성이 있으면 주택임대차분쟁조정위원회도 검토하되, 이사와 권리보전이 급하므로 조정만 기다리지 않음"
+   ],
+   "missing": "전세보증금반환보증 가입 여부와 보증기관, 계약 종료 전 갱신거절·해지 통지를 어떻게 했는지, 임대인의 재산·채무 상태는 확인되지 않았습니다. 지급명령·소송·경매 중 무엇이 가장 빠르고 실효적인지는 등기부상 선순위 권리와 집주인의 다른 재산을 조사한 뒤 판단해야 합니다."
+  }
+ ],
+ "report": "# 전세 보증금 미반환\n\n대표 전문가는 부동산·임대차 분쟁을 다루는 변호사입니다. 다음 달 이사가 필요하므로 오늘 바로 주택 소재지 관할 법원에 임차권등기명령을 신청하고, 등기부에 임차권등기가 실제로 완료되기 전에는 전출신고·완전한 퇴거를 하지 않는 것이 우선입니다. 집이 팔리면 대항력을 갖춘 임차인에 대해서는 매수인이 임대인 지위를 승계할 수 있으므로, 매매 진행 사실과 등기부 변동을 계속 확인해야 합니다. 전입일·확정일자·현재 점유 여부, 보증금반환보증 가입 여부, 계약 종료 과정은 알 수 없어 상담 때 확인이 필요합니다.\n\n## 다음 달 이사를 해야 하는데, 보증금을 못 받은 채 이사해도 권리를 지킬 수 있나요?\n\n계약이 끝났고 보증금을 받지 못했다면 주택 소재지 관할 지방법원·지원 또는 시·군법원에 임차권등기명령을 신청할 수 있습니다. 핵심은 ‘신청’만이 아니라 임차권등기가 등기부에 완료된 뒤 이사·전출하는 것입니다. 완료 전에 점유를 풀거나 전입신고를 옮기면 기존 대항력·우선변제권을 잃을 위험이 있으므로, 이사 일정과 등기 완료 가능일을 변호사와 즉시 맞춰 보아야 합니다.\n\n**찾아갈 전문가:** 변호사\n\n### 법 조항\n\n- **주택임대차보호법 제3조 제1항·제4항**: 주택을 인도받고 전입신고를 마치면 다음 날부터 제3자에게 임대차를 주장할 수 있습니다. 이 요건을 갖춘 임차주택의 매수인은 원칙적으로 임대인의 지위를 승계합니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211))\n- **주택임대차보호법 제3조의3 제1항·제5항·제8항**: 계약 종료 뒤 보증금을 받지 못한 임차인은 관할 법원에 임차권등기명령을 신청할 수 있습니다. 등기가 완료되면 이사나 전출 뒤에도 이미 가진 대항력과 우선변제권을 유지하며, 신청·등기 비용은 임대인에게 청구할 수 있습니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734081))\n- **주택임대차보호법 제3조의2 제2항**: 대항요건과 확정일자를 갖춘 임차인은 경매나 공매가 되면 후순위 권리자나 일반 채권자보다 우선해 보증금을 받을 권리가 있습니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734145))\n\n### 실제 사례\n\n- 대법원은 임차권등기 전에 임차인이 이미 주택 점유를 잃었다면, 뒤늦게 마친 임차권등기로는 매수인에게 임차권 효력을 주장할 수 없다고 판단했습니다. 이 사례는 이사 전에 등기 완료를 확인해야 한다는 점에서 현재 상황과 특히 유사합니다. ([출처](https://www.law.go.kr/precInfoP.do?precSeq=605771))\n- 대법원은 임대차 종료 뒤 보증금을 받지 못한 경우에는 점유를 잃었더라도 임차권등기명령 자체는 신청할 수 있다고 보았습니다. 다만 이는 이미 잃은 대항력을 되살린다는 뜻은 아니므로, 현재처럼 아직 거주·전입 상태라면 먼저 권리를 보전하는 것이 중요합니다. ([출처](https://www.law.go.kr/precInfoP.do?mode=0&precSeq=612117))\n\n### 준비물과 기한\n\n- 임대차계약서 원본과 확정일자 표시 부분\n- 주민등록등본·초본(전입일과 주소변동 이력이 보이게 발급)\n- 등기사항전부증명서(등기부): 지금 발급하고, 매매·근저당·압류 등 변동이 있는지 수시 확인\n- 보증금 2억 원을 지급한 계좌이체 내역 또는 영수증\n- 계약 종료일, 갱신거절·해지 통지, 보증금 반환 요구를 보여 주는 문자·카카오톡·내용증명·통화녹음 등\n- 임차권등기명령을 신청한 뒤에도 등기 완료 전까지는 전출신고, 열쇠 반납, 짐의 완전 반출을 하지 않도록 이사계획 조정\n- 집주인에게는 반환할 정확한 금액과 지급기한을 적은 내용증명을 보내고 발송·도달 자료 보관\n\n### 찾지 못한 점\n\n현재 전입신고와 실제 점유를 계속하고 있는지, 확정일자를 받았는지, 계약이 정말 종료되었는지 또는 묵시적으로 갱신됐는지 알 수 없습니다. 임차권등기명령의 실제 완료 시점도 법원 사건 사정에 따라 달라 다음 달 이사 전 완료를 장담할 수 없습니다.\n\n## 집주인이 집을 팔면 누구에게 보증금을 받아야 하고, 매매를 막을 수 있나요?\n\n집이 팔린다고 해서 보증금 반환 문제가 없어지는 것은 아닙니다. 주택 인도와 전입신고로 대항력을 갖춘 상태라면 매수인이 임대인의 지위를 승계하는 것이 원칙이지만, 기존 집주인에게 계속 반환책임을 묻고 싶다면 양도 사실을 안 뒤 상당한 기간 안에 이의를 표시해야 하는 문제가 생길 수 있습니다. 따라서 매매계약서나 새 소유자 정보가 확인되면, 누구를 상대로 반환청구·소송할지와 이의 통지 문구를 변호사에게 정해 달라고 하는 것이 안전합니다.\n\n**찾아갈 전문가:** 변호사\n\n### 법 조항\n\n- **주택임대차보호법 제3조 제1항·제4항**: 인도와 주민등록을 마친 임차인은 제3자에게 임대차를 주장할 수 있고, 임차주택의 매수인은 임대인의 지위를 승계하는 것으로 봅니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211))\n- **주택임대차보호법 제4조 제2항**: 계약기간이 끝나더라도 임차인이 보증금을 반환받을 때까지는 임대차관계가 계속되는 것으로 봅니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034486653))\n- **주택임대차보호법 제3조의2 제2항·제3항**: 대항요건과 확정일자를 갖춘 임차인은 경매·공매에서 우선변제를 받을 수 있습니다. 다만 경매·공매로 보증금을 받는 경우에는 주택을 매수인에게 인도해야 합니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032588773))\n\n### 실제 사례\n\n- 대법원은 대항요건을 갖춘 주택이 양도되면 매수인이 임대차의 권리·의무와 보증금 반환채무를 승계하고, 원래 임대인은 원칙적으로 책임을 면한다고 보았습니다. 다만 임차인이 승계를 원하지 않으면 양도 사실을 안 후 상당한 기간 안에 이의 제기를 하여 기존 임대인의 책임을 남길 수 있다고 판단했습니다. ([출처](https://www.law.go.kr/precInfoP.do?mode=0&evtNo=2001%EB%8B%A464615))\n- 대법원은 대항력 있는 임차인이 매수인에게 임대차관계의 승계를 원하지 않는 경우 이의를 제기할 수 있다고 보았습니다. 현재처럼 계약이 끝난 뒤 매매가 예정된 상황에서는 이의 표시 여부가 반환청구 상대방에 영향을 줄 수 있다는 점에서 참고할 사례입니다. ([출처](https://www.law.go.kr/precInfoP.do?mode=0&precSeq=223417&vSct=2020%EB%82%9892045))\n\n### 준비물과 기한\n\n- 최신 등기사항전부증명서를 발급하고 소유자, 근저당권·압류·가압류, 접수일자를 확인\n- 집주인에게 매매계약 체결 여부, 매수인 성명·연락처, 소유권이전 예정일을 서면으로 문의\n- 소유권이 이전되면 이전등기일과 새 소유자를 다시 확인하고, 변호사 검토 후 기존 임대인과 매수인에게 각각 보증금 반환·승계에 관한 통지를 발송\n- 새 소유자나 중개인에게 ‘보증금 수령 전 퇴거·전출에 동의하지 않는다’는 입장을 문자 등 기록이 남는 방식으로 알림\n- 매매를 이유로 새 계약서, 보증금 감액, 권리 포기, 임차권등기 말소 서류에 먼저 서명하지 않음\n\n### 찾지 못한 점\n\n아직 실제 매매계약이나 소유권이전등기가 이루어졌는지, 사용자가 전입·점유로 대항력을 취득했는지 확인되지 않았습니다. 매수인 승계를 원할지, 기존 집주인 책임을 유지할지는 집주인의 다른 재산, 등기부상 선순위 채권, 반환보증 가입 여부를 함께 보고 결정해야 합니다.\n\n## 보증금 2억 원을 빨리 회수하기 위해 어떤 청구·지원 제도를 확인해야 하나요?\n\n계약 종료 뒤 두 달 동안 받지 못했다면 반환청구를 서면으로 남기고, 협의가 안 되면 지급명령 또는 보증금반환청구소송과 그 뒤 강제집행을 검토할 단계입니다. 다만 임대인의 보증금 반환의무와 임차인의 주택 인도의무는 원칙적으로 맞교환 관계이므로, 이사 시에는 임차권등기와 열쇠 인도 시점까지 함께 설계해야 합니다. 전세보증금반환보증에 가입했다면 이미 보증사고 요건이 될 가능성이 있으니 HUG 등에 즉시 이행청구 요건과 서류를 확인해야 합니다.\n\n**찾아갈 전문가:** 변호사\n\n### 법 조항\n\n- **주택임대차보호법 제3조의2 제1항**: 보증금반환청구소송의 확정판결 등 집행할 수 있는 문서를 얻어 경매를 신청하는 경우, 임차인이 먼저 주택을 인도하거나 인도하겠다고 제공하는 것이 경매 개시의 요건은 아닙니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032588773))\n- **주택임대차보호법 제3조 제6항**: 주택이 매매나 경매 대상이 된 경우 임차인의 인도 의무와 임대인의 보증금 반환 의무에는 민법의 동시이행 원칙을 적용합니다. ([출처](https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211))\n- **민법 제536조**: 서로 맞교환으로 이행해야 할 의무가 있으면 상대방이 이행하거나 이행 제공을 할 때까지 자기 의무의 이행을 거절할 수 있다는 동시이행 원칙입니다. ([출처](http://www.law.go.kr/precInfoP.do?precSeq=93527))\n\n### 실제 사례\n\n- 대법원은 계약 종료 뒤 임차인의 주택 명도 의무와 임대인의 보증금 반환 의무는 동시이행 관계라고 판시했습니다. 즉 임대인이 보증금을 반환하거나 실제로 지급할 준비를 제공하지 않았다면, 임차인이 계속 점유하는 것이 곧바로 불법점유가 되는 것은 아니라는 취지입니다. ([출처](https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=197934))\n- 대법원은 임차권등기명령이 대항력·우선변제권을 취득하거나 유지하는 담보 기능을 가진다고 설명했습니다. 다만 임차권등기 자체만으로 보증금 반환채권의 소멸시효 중단이나 강제집행 보전까지 모두 해결되는 것은 아니므로 반환청구 절차는 별도로 검토해야 합니다. ([출처](https://www.law.go.kr/precInfoP.do?precSeq=207484))\n\n### 준비물과 기한\n\n- 내용증명에 계약 종료일, 보증금 2억 원, 반환 요구일, 지급 계좌, 기한을 적고 집주인에게 발송\n- 집주인이 반환하지 않는 이유, 지급 약속일, 매매 진행 발언을 녹음·문자 등으로 보존\n- 전세보증금반환보증(HUG·HF·SGI 등) 가입증서 또는 대출약정서를 찾아 보증기관·보증번호를 확인하고 즉시 사고접수·이행청구 가능 여부 문의\n- HUG 반환보증 가입자라면 계약 종료 뒤 임대인이 보증금을 반환하지 않을 때 공사가 반환을 책임지는 상품이며, 국토교통부 안내상 보증채무이행 청구 접수 뒤 1개월 이내 이행을 안내하고 있으나 실제 지급은 개별 보증약관과 심사 요건을 확인해야 함\n- 지급명령 또는 보증금반환소송 상담을 위해 계약서, 확정일자, 전입자료, 입금내역, 내용증명, 등기부, 집주인과의 대화자료를 시간순으로 정리\n- 집주인이 협의에 응할 가능성이 있으면 주택임대차분쟁조정위원회도 검토하되, 이사와 권리보전이 급하므로 조정만 기다리지 않음\n\n### 찾지 못한 점\n\n전세보증금반환보증 가입 여부와 보증기관, 계약 종료 전 갱신거절·해지 통지를 어떻게 했는지, 임대인의 재산·채무 상태는 확인되지 않았습니다. 지급명령·소송·경매 중 무엇이 가장 빠르고 실효적인지는 등기부상 선순위 권리와 집주인의 다른 재산을 조사한 뒤 판단해야 합니다.\n\n> 이 자료는 상담 전에 보는 참고용 정리이며 법률 자문이 아닙니다. 결정하기 전에 출처를 확인하고 전문가와 상담하세요.",
+ "error": "",
+ "tokens": 149289,
+ "started": 1798611396.2505145,
+ "ended": 1798611473.8262386,
+ "budget": {
+  "tavily_search": 19
+ },
+ "calls": {
+  "tavily_search": 18
+ },
+ "tool_log": [
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 주택임대차보호법 제3조 제3조의3 임차권등기명령 제6조 묵시적 갱신"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 주택임대차보호법 제3조의2 우선변제권 제3조의3 임차권등기명령"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 민법 제536조 임대차 보증금 반환 동시이행 제635조"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 주택임대차보호법 제6조의3 계약갱신요구권 제6조 묵시의 갱신"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 주택도시기금법 전세보증금반환보증 보증사고 대위변제"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr 주택임대차보호법 제3조의4 임대차등기명령 절차"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr \"주택임대차보호법\" \"제3조의2(보증금의 회수)\""
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/precInfoP 대항력 있는 임차인 주택 양수인 임대인 지위 승계 보증금 반환 판례"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/precInfoP 임차권등기명령 이사 대항력 우선변제권 보증금 판례"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "전세보증금 반환보증 이행청구 임차권등기명령 HUG 공식"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "전세보증금반환소송 지급명령 임차권등기명령 대한법률구조공단 공식"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "주택도시보증공사 전세보증금반환보증 보증이행 청구 요건 계약 종료 1개월 공식"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "주택임대차분쟁조정위원회 보증금 반환 조정 신청 공식"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "전세피해지원센터 임차권등기명령 법률상담 HUG 공식"
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/lsLinkCommonInfo.do \"제3조(대항력 등)\" \"양수인은 임대인의 지위를 승계\""
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/lsLinkCommonInfo.do \"제4조(임대차기간 등)\" \"보증금을 반환받을 때까지\" \"주택임대차보호법\""
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/lsLinkCommonInfo.do \"주택임대차보호법\" \"제21조(조정의 신청 등)\""
+   }
+  },
+  {
+   "tool": "tavily_search",
+   "args": {
+    "query": "site:law.go.kr/precInfoP.do 전세보증금반환 임차권등기명령 보증금 반환 먼저 판례"
+   }
+  }
+ ],
+ "seen": [
+  "http://www.law.go.kr/LSW//lsOldAndNewSave.do?save=save&newSaveExt=html&lsiSeq=142939&lsId=001248&ancYd=20130813&ancNo=12043&efYd=20130813&efYn=Y&chrClsCd=010201&efGubun=Y",
+  "http://www.law.go.kr/LSW//precInfoP.do?precSeq=192307",
+  "http://www.law.go.kr/LSW/lsLinkProc.do?lsClsCd=L&lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&lsId=prec20120712&joNo=000302&efYd=20120712&mode=11&lnkJoNo=undefined",
+  "http://www.law.go.kr/lsLinkProc.do?lsClsCd=L&lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&lsId=prec20070621&joNo=000302&efYd=20070621&mode=11&lnkJoNo=undefined",
+  "http://www.law.go.kr/precInfoP.do?precSeq=71089",
+  "http://www.law.go.kr/precInfoP.do?precSeq=93527",
+  "https://allnformation.com/hug-lease-guarantee-fulfillment-claim",
+  "https://archivlab.com/guides/rental-dispute-guide.html",
+  "https://asrd.kr",
+  "https://bokduckbbang.com/blog/%EB%B3%B4%EC%A6%9D%EA%B8%88-%EB%B0%98%ED%99%98-%EC%A7%80%EC%97%B0-%EB%B6%84%EC%9F%81-%EB%B0%9C%EC%83%9D-%EC%8B%9C-%EC%86%8C%EC%86%A1-%EC%A0%84-%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95%EC%9C%84%EC%9B%90%ED%9A%8C%EC%97%90-%EC%A1%B0%EC%A0%95%EC%9D%84-%EC%8B%A0%EC%B2%AD%ED%95%B4-%EC%8B%A0%EC%86%8D%ED%9E%88-%ED%95%B4%EA%B2%B0%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95",
+  "https://claim-note.tistory.com/54",
+  "https://clausenote.com/guide/jeonse-deposit-not-returned-procedure",
+  "https://dima.tools/gov_links/jeonse-fraud-support",
+  "https://dima.tools/gov_links/lease-dispute-mediation",
+  "https://housingzip365.com/posts/rental-dispute-mediation-guide-2026",
+  "https://inthenextdoor.tistory.com/entry/%ED%97%88%EA%B7%B8HUG-%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EA%B8%88-%EB%B0%98%ED%99%98%EB%B3%B4%EC%A6%9D-%EC%9D%B4%ED%96%89%EC%B2%AD%EA%B5%AC-%EC%8B%A4%EC%A0%84-%EA%B0%80%EC%9D%B4%EB%93%9C",
+  "https://invest-risk-manager.com/finance/gov-support/implicit-renewal-early-termination-effect-2026",
+  "https://land-brief.tistory.com/entry/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95%EC%9C%84%EC%9B%90%ED%9A%8C-%EB%B3%B4%EC%A6%9D%EA%B8%88-%EC%95%88-%EC%A4%84-%EB%95%8C-%EC%86%8C%EC%86%A1-%EC%A0%84%EC%97%90-%EC%8B%A0%EC%B2%AD%ED%95%A0-%EC%88%98-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
+  "https://law.go.kr/LSW//lsSideInfoP.do?lsiSeq=276291&joNo=0003&joBrNo=03&docCls=jo&urlMode=lsScJoRltInfoR",
+  "https://law.go.kr/LSW/precInfoP.do?mode=0&precSeq=197934",
+  "https://law.go.kr/lbook/lbFileDownload.do?lbookSeq=96070&lbookConflSeq=101971&flExt=pdf",
+  "https://law.go.kr/lsLawLinkInfo.do%3FlsJoLnkSeq%3D1007847519%26chrClsCd%3D010202%26ancYnChk%3D0",
+  "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033090085",
+  "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=900061995",
+  "https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1018577283&chrClsCd=010202&ancYnChk=",
+  "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=56443",
+  "https://mark-money.co.kr/deposit-return-lawsuit-tenant-registration-2026",
+  "https://retime-yak.tistory.com/229",
+  "https://ttukddak.com/blog",
+  "https://www.law-korea.co.kr/guides/jeonse-deposit-lease-registration-order",
+  "https://www.law.go.kr/LSW/detcInfoP.do?mode=2&detcSeq=135468",
+  "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=173887",
+  "https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=001248",
+  "https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=001248&chrClsCd=010202&lsRvsGubun=all",
+  "https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=005917&chrClsCd=010202&lsRvsGubun=all",
+  "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=126198",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=212193",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=233373",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=238197",
+  "https://www.law.go.kr/LSW/precInfoP.do?precSeq=238469",
+  "https://www.law.go.kr/LSW/precInfoR.do?vSct=%2A&precSeq=197934",
+  "https://www.law.go.kr/lsInfoP.do?efYd=20180529&lsiSeq=199164",
+  "https://www.law.go.kr/lsInfoP.do?efYd=20190101&lsiSeq=204512",
+  "https://www.law.go.kr/lsInfoP.do?efYd=20190820&lsiSeq=210198",
+  "https://www.law.go.kr/lsInfoP.do?lsiSeq=208485",
+  "https://www.law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900566884",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1013685449",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1018577211",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734081",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031734145",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032588773",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032788577",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033404041",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033741515",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034486653",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=130116",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030548957",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031195423",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031734047",
+  "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032849723",
+  "https://www.law.go.kr/lsLinkProc.do?lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000303&mode=11",
+  "https://www.law.go.kr/precInfoP.do?evtNo=2020%EB%8B%A4276914&mode=0",
+  "https://www.law.go.kr/precInfoP.do?mode=0&evtNo=2001%EB%8B%A464615",
+  "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=193958&vSct=2005%EB%8B%A421166",
+  "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=223417&vSct=2020%EB%82%9892045",
+  "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=600955",
+  "https://www.law.go.kr/precInfoP.do?mode=0&precSeq=612117",
+  "https://www.law.go.kr/precInfoP.do?precSeq=167474",
+  "https://www.law.go.kr/precInfoP.do?precSeq=192307",
+  "https://www.law.go.kr/precInfoP.do?precSeq=196187",
+  "https://www.law.go.kr/precInfoP.do?precSeq=197932",
+  "https://www.law.go.kr/precInfoP.do?precSeq=207484",
+  "https://www.law.go.kr/precInfoP.do?precSeq=605771",
+  "https://www.lawnguide.co.kr/guide/jeonse/deposit-return-checklist",
+  "https://www.lawnguide.co.kr/guide/jeonse/jeonse-partial-return-deposit-court-track",
+  "https://www.lawnguide.co.kr/guide/jeonse/lease-expiry-deposit-return-steps",
+  "https://www.molit.go.kr/USR/BORD0201/m_67/DTL.jsp?id=IN0405&cate=&mode=view&idx=230712&key=&search=&search_regdate_s=2017-&search_regdate_e=2024-03-07&order=&desc=asc&srch_prc_stts=&item_num=0&search_dept_id=&search_dept_nm=&srch_usr_nm=N&srch_usr_titl=N&srch_usr_ctnt=N&srch_mng_nm=N&old_dept_nm=&search_gbn=&search_section=&source=&search1=&lcmspage=29",
+  "https://www.mony-lesipi.co.kr/2026/09/hug-leasehold-registration-guide.html",
+  "https://www.wackypedia.co.kr/2026/11/blog-post_11.html",
+  "https://www.youtube.com/watch?v=WndLVi_2jPg",
+  "https://x.com/AlexZio00/article/2088972247386173587"
+ ]
+}

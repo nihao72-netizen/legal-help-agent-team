@@ -1,0 +1,271 @@
+{
+ "kind": "team",
+ "mock": false,
+ "seconds": 72.8,
+ "config": {
+  "LEAD_MODEL": "gpt-5.6-terra",
+  "WORKER_MODEL": "gpt-5.6-terra",
+  "SINGLE_MODEL": "gpt-5.6-terra",
+  "MAX_TASKS": 4,
+  "TOOL_BUDGET": 4,
+  "REST_BUDGET": 8,
+  "MAX_RETRIES": 1,
+  "SEARCH_RESULTS": 5
+ },
+ "input": {
+  "id": "C",
+  "title": "상표권 유지 기간",
+  "text": "작은 카페를 열었습니다. 상표를 등록하면 권리가 몇 년 동안 유지되나요?",
+  "params": {},
+  "human_split": [
+   "상표권이 유지되는 기간 (나누지 않고 한 명이 맡음)"
+  ],
+  "small": true
+ },
+ "tasks": [
+  {
+   "title": "카페 상표권의 존속기간과 갱신 가능 여부",
+   "brief": "대한민국 상표 등록을 전제로, 등록상표권의 최초 존속기간이 언제부터 언제까지인지, 갱신등록으로 계속 유지할 수 있는지, 갱신 신청 가능 기간·필요 절차·수수료와 갱신을 놓쳤을 때의 구제 가능 여부를 확인한다. 카페의 상호·로고·서비스표 중 무엇을 등록했는지에 따른 적용도 함께 확인한다.",
+   "expert": "변리사",
+   "also": "",
+   "rest": false
+  }
+ ],
+ "todo": [],
+ "attempt": 2,
+ "problems": {
+  "0": [
+   "도구에서 받은 적 없는 주소가 있다: http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718"
+  ]
+ },
+ "records": [
+  {
+   "idx": 0,
+   "title": "카페 상표권의 존속기간과 갱신 가능 여부",
+   "attempt": 1,
+   "feedback": [],
+   "result": {
+    "question": "대한민국에서 카페의 등록상표권은 최초에 얼마나 유지되고, 갱신으로 계속 유지할 수 있는지",
+    "expert": "변리사",
+    "answer": "등록상표권은 설정등록일(실제로 등록원부에 등록된 날)부터 10년간 유지되고, 만료 전 1년부터 신청하여 10년씩 계속 갱신할 수 있습니다. 기간을 놓쳐도 만료 후 6개월 안에는 추가 갱신이 가능하지만, 그마저 지나면 권리가 소멸하므로 등록번호별 만료일을 미리 확인하는 것이 좋습니다.",
+    "laws": [
+     {
+      "name": "상표법",
+      "article": "제2조",
+      "gist": "카페 이름이나 로고처럼 상품 또는 서비스의 출처를 나타내는 표장은 상표가 될 수 있습니다. 카페 영업에 관한 표장을 등록했다면, 현재 법상 서비스 제공과 관련된 물건도 ‘상품’ 범위에 포함되어 상표법이 적용됩니다.",
+      "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR"
+     },
+     {
+      "name": "상표법",
+      "article": "제83조",
+      "gist": "상표권은 설정등록이 있는 날부터 10년입니다. 존속기간갱신등록신청으로 10년씩 갱신할 수 있습니다. 다만 등록료를 분할납부한 경우 2회차 등록료를 기한 내 내지 않으면 설정등록일 또는 갱신등록일부터 5년이 지난 때 권리가 소멸할 수 있습니다.",
+      "url": "http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202"
+     },
+     {
+      "name": "상표법",
+      "article": "제84조·제85조",
+      "gist": "갱신하려면 상표권자가 등록번호, 권리자 정보, 지정상품·상품류 등을 적은 존속기간갱신등록신청서를 제출해야 합니다. 신청은 만료 전 1년 이내에 할 수 있고, 놓친 경우 만료 후 6개월 안에 추가 신청할 수 있으며, 적법하게 신청하면 원래 존속기간이 끝나는 날의 다음 날부터 갱신 효력이 생깁니다.",
+      "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR"
+     },
+     {
+      "name": "상표법 시행규칙 등 상표등록 관련 수수료 규정",
+      "article": "상표권 존속기간갱신등록료",
+      "gist": "통상 갱신기간(만료 전 1년)에는 1상품류당 30만원과 지정상품 10개 초과분의 가산금이 필요합니다. 만료 후 6개월의 추가 신청기간에는 1상품류당 33만원과 가산금이 필요하며, 분할납부를 선택할 수 있으나 2회차를 기한 내 내지 않으면 권리가 소멸할 수 있습니다.",
+      "url": "https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200209"
+     }
+    ],
+    "cases": [
+     {
+      "summary": "대법원은 존속기간 갱신등록은 새로운 상표권을 만드는 것이 아니라, 기존 상표권자와 지정상품의 동일성을 유지한 채 존속기간만 연장하는 제도라고 보았습니다. 구 상표법이 적용된 사건이므로 현재의 신청기한·수수료를 직접 판단한 사례는 아니지만, 갱신의 기본 성격을 설명하는 데 참고할 수 있습니다.",
+      "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718"
+     }
+    ],
+    "prepare": [
+     "상표등록원부 또는 특허로에서 각 등록번호의 ‘설정등록일’, ‘존속기간(예정) 만료일’, 지정상품·상품류를 확인합니다.",
+     "갱신할 등록번호별로 존속기간갱신등록신청서를 제출하고 등록료를 납부합니다. 전자신청인지 서면신청인지, 전액납부인지 분할납부인지도 정합니다.",
+     "카페 간판의 이름·로고와 커피 원두·굿즈 등에 쓰는 표장이 각각 따로 등록되어 있다면, 각 등록번호와 지정상품류마다 갱신 여부 및 수수료를 따로 확인합니다.",
+     "만료 전 1년 이내에 신청하는 것을 원칙으로 하고, 이미 만료됐다면 만료 후 6개월 안인지 즉시 확인합니다."
+    ],
+    "missing": "카페가 실제로 등록한 것이 글자 상표인지 로고 상표인지, 카페업 서비스류인지 커피·원두 등 상품류인지와 등록번호가 제시되지 않아 개별 만료일과 총 갱신수수료는 확인하지 못했습니다. 사업자등록이나 상호등기만 한 경우에는 등록상표권의 갱신 문제가 아니므로, 실제 상표등록 여부를 별도로 확인해야 합니다."
+   },
+   "calls": {
+    "tavily_search": 4
+   },
+   "tool_log": [
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "site:law.go.kr 상표법 제83조 존속기간 갱신등록신청 제84조 수수료"
+     }
+    },
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "site:kipo.go.kr 상표 갱신등록신청 기간 수수료 1년 6개월"
+     }
+    },
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "site:law.go.kr 상표법 서비스표 상표 정의 제2조"
+     }
+    },
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "상표권 존속기간 갱신등록 6개월 기간 판례 site:law.go.kr/LSW/precInfoP.do"
+     }
+    }
+   ],
+   "seen": [
+    "http://www.law.go.kr/LSW//lsLinkProc.do?lsClsCd=L&lsNm=%EC%83%81%ED%91%9C%EB%B2%95&lsId=prec20050929&joNo=000200&efYd=20050929&mode=11&lnkJoNo=undefined",
+    "http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202",
+    "http://www.law.go.kr/lsLinkProc.do?lsClsCd=L&lsNm=%EC%83%81%ED%91%9C%EB%B2%95&lsId=prec20020924&joNo=000200&efYd=20020924&mode=11&lnkJoNo=undefined",
+    "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=124445",
+    "https://www.kipo.go.kr/kcall/faqRead.do?curMenuCd=SCD0300081&pgmSeq=41&pgmId=PGM0000014",
+    "https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200204",
+    "https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200209",
+    "https://www.kipo.go.kr/upload/en/download/TRADEMARK_ACT_2016.pdf",
+    "https://www.kipo.go.kr/upload/en/download/TrademarkAct.pdf",
+    "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR",
+    "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR",
+    "https://www.law.go.kr/LSW/precInfoP.do?evtNo=93%ED%9B%84459",
+    "https://www.law.go.kr/LSW/precInfoP.do?evtNo=96%ED%9B%842326",
+    "https://www.law.go.kr/LSW/precInfoP.do?precSeq=106263",
+    "https://www.law.go.kr/LSW/precInfoP.do?precSeq=117727&mode=0",
+    "https://www.law.go.kr/LSW/precInfoP.do?precSeq=171832",
+    "https://www.law.go.kr/LSW/precInfoP.do?precSeq=183773",
+    "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718",
+    "https://www.law.go.kr/lsBdyPrint.do?chrClsCd=010202&efYd=20251111&joNo=0084%3A00&lsiSeq=279819",
+    "https://www.law.go.kr/lsLinkProc.do?lsNm=%EC%83%81%ED%91%9C%EB%B2%95&joNo=008400&efYd=20190422&lsClsCd=L&mode=11"
+   ],
+   "error": "",
+   "message": "[상황]\n작은 카페를 열었습니다. 상표를 등록하면 권리가 몇 년 동안 유지되나요?\n\n[대표 전문가] 변리사\n[함께 찾아갈 수 있는 곳] 없음\n[맡은 질문] 카페 상표권의 존속기간과 갱신 가능 여부\n[지시] 대한민국 상표 등록을 전제로, 등록상표권의 최초 존속기간이 언제부터 언제까지인지, 갱신등록으로 계속 유지할 수 있는지, 갱신 신청 가능 기간·필요 절차·수수료와 갱신을 놓쳤을 때의 구제 가능 여부를 확인한다. 카페의 상호·로고·서비스표 중 무엇을 등록했는지에 따른 적용도 함께 확인한다.\n[다른 담당이 맡은 질문] 없음",
+   "tokens": 32771,
+   "started": 1798611047.8281262,
+   "ended": 1798611082.268761
+  },
+  {
+   "idx": 0,
+   "title": "카페 상표권의 존속기간과 갱신 가능 여부",
+   "attempt": 2,
+   "feedback": [
+    "'상표법 시행규칙 등 상표등록 관련 수수료 규정' 항목에 조 번호가 없다. article 에 '제3조'처럼 적는다"
+   ],
+   "result": {
+    "question": "대한민국에서 카페의 등록상표권은 최초에 얼마나 유지되고, 갱신으로 계속 유지할 수 있는지",
+    "expert": "변리사",
+    "answer": "등록상표권은 설정등록일(실제로 등록원부에 등록된 날)부터 10년간 유지되고, 만료 전 1년부터 신청하여 10년씩 계속 갱신할 수 있습니다. 기간을 놓쳐도 만료 후 6개월 안에는 추가 갱신이 가능하지만, 그마저 지나면 권리가 소멸하므로 등록번호별 만료일을 미리 확인하는 것이 좋습니다.",
+    "laws": [
+     {
+      "name": "상표법",
+      "article": "제2조",
+      "gist": "카페 이름이나 로고처럼 상품 또는 서비스의 출처를 나타내는 표장은 상표가 될 수 있습니다. 카페 영업에 관한 표장을 등록했다면, 현재 법상 서비스 제공과 관련된 물건도 ‘상품’ 범위에 포함되어 상표법이 적용됩니다.",
+      "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR"
+     },
+     {
+      "name": "상표법",
+      "article": "제83조",
+      "gist": "상표권은 설정등록이 있는 날부터 10년입니다. 존속기간갱신등록신청으로 10년씩 갱신할 수 있습니다. 다만 등록료를 분할납부한 경우 2회차 등록료를 기한 내 내지 않으면 설정등록일 또는 갱신등록일부터 5년이 지난 때 권리가 소멸할 수 있습니다.",
+      "url": "http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202"
+     },
+     {
+      "name": "상표법",
+      "article": "제84조·제85조",
+      "gist": "갱신하려면 상표권자가 등록번호, 권리자 정보, 지정상품·상품류 등을 적은 존속기간갱신등록신청서를 제출해야 합니다. 신청은 만료 전 1년 이내에 할 수 있고, 놓친 경우 만료 후 6개월 안에 추가 신청할 수 있으며, 적법하게 신청하면 원래 존속기간이 끝나는 날의 다음 날부터 갱신 효력이 생깁니다.",
+      "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR"
+     },
+     {
+      "name": "특허료 등의 징수규칙",
+      "article": "제8조제7항제3호 및 별표 2 제3호",
+      "gist": "존속기간갱신등록료는 갱신신청 기간 안에 내야 하고, 분할납부를 택하면 2회차 등록료는 갱신등록일부터 5년 안에 내야 합니다. 통상 갱신기간에는 1상품류당 30만원, 만료 후 6개월의 추가 신청기간에는 1상품류당 33만원이며, 지정상품이 10개를 넘으면 초과분 가산금이 붙습니다.",
+      "url": "https://www.law.go.kr/lsBdyPrint.do?chrClsCd=010202&efYd=20260227&joNo=0008%3A00&lsiSeq=283819"
+     }
+    ],
+    "cases": [
+     {
+      "summary": "대법원은 존속기간 갱신등록은 새로운 상표권을 만드는 것이 아니라, 기존 상표권자와 지정상품의 동일성을 유지한 채 존속기간만 연장하는 제도라고 보았습니다. 구 상표법이 적용된 사건이므로 현재의 신청기한·수수료를 직접 판단한 사례는 아니지만, 갱신의 기본 성격을 설명하는 데 참고할 수 있습니다.",
+      "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718"
+     }
+    ],
+    "prepare": [
+     "상표등록원부 또는 특허로에서 각 등록번호의 ‘설정등록일’, ‘존속기간(예정) 만료일’, 지정상품·상품류를 확인합니다.",
+     "갱신할 등록번호별로 존속기간갱신등록신청서를 제출하고 등록료를 납부합니다. 전자신청인지 서면신청인지, 전액납부인지 분할납부인지도 정합니다.",
+     "카페 간판의 이름·로고와 커피 원두·굿즈 등에 쓰는 표장이 각각 따로 등록되어 있다면, 각 등록번호와 지정상품류마다 갱신 여부 및 수수료를 따로 확인합니다.",
+     "만료 전 1년 이내에 신청하는 것을 원칙으로 하고, 이미 만료됐다면 만료 후 6개월 안인지 즉시 확인합니다."
+    ],
+    "missing": "카페가 실제로 등록한 것이 글자 상표인지 로고 상표인지, 카페업 서비스류인지 커피·원두 등 상품류인지와 등록번호가 제시되지 않아 개별 만료일과 총 갱신수수료는 확인하지 못했습니다. 사업자등록이나 상호등기만 한 경우에는 등록상표권의 갱신 문제가 아니므로, 실제 상표등록 여부를 별도로 확인해야 합니다."
+   },
+   "calls": {
+    "tavily_search": 3
+   },
+   "tool_log": [
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "상표법 시행규칙 제3조 상표등록료 존속기간갱신등록료"
+     }
+    },
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "\"상표료 등의 징수규칙\" \"제3조\" 존속기간갱신등록료"
+     }
+    },
+    {
+     "tool": "tavily_search",
+     "args": {
+      "query": "site:law.go.kr \"상표권의 존속기간갱신등록료\" \"30만원\" \"특허료 등의 징수규칙\""
+     }
+    }
+   ],
+   "seen": [
+    "https://lbox.kr/statute/%ED%8A%B9%ED%97%88%EB%A3%8C%20%EB%93%B1%EC%9D%98%20%EC%A7%95%EC%88%98%EA%B7%9C%EC%B9%99/%EC%A0%9C8%EC%A1%B0",
+    "https://lbox.kr/statute/%ED%8A%B9%ED%97%88%EB%B2%95%E3%86%8D%EC%8B%A4%EC%9A%A9%EC%8B%A0%EC%95%88%EB%B2%95%E3%86%8D%EC%9D%98%EC%9E%A5%EB%B2%95%20%EB%B0%8F%20%EC%83%81%ED%91%9C%EB%B2%95%EC%97%90%20%EC%9D%98%ED%95%9C%20%ED%8A%B9%ED%97%88%EB%A3%8C%E3%86%8D%EB%93%B1%EB%A1%9D%EB%A3%8C%EC%99%80%20%EC%88%98%EC%88%98%EB%A3%8C%EC%9D%98%20%EC%A7%95%EC%88%98%EA%B7%9C%EC%B9%99/%EC%A0%9C8%EC%A1%B0",
+    "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=283819&joNo=0008&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR",
+    "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=6507510&mode=2&ofiClsCd=350137",
+    "https://www.law.go.kr/LSW/flDownload.do?flSeq=142010119&bylClsCd=110202",
+    "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=79476311&bylClsCd=110202",
+    "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=124445",
+    "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0083&lsiSeq=279819&urlMode=lsScJoRltInfoR",
+    "https://www.law.go.kr/flDownload.do?gubun=&flSeq=89989559",
+    "https://www.law.go.kr/lsBdyPrint.do?chrClsCd=010202&efYd=20260227&joNo=0008%3A00&lsiSeq=283819",
+    "https://www.law.go.kr/lsInfoP.do?lsiSeq=71246",
+    "https://www.law.go.kr/lsInfoP.do?lsiSeq=90896",
+    "https://www.lkpartner.co.kr/bbs/board.php?bo_table=data&wr_id=1299"
+   ],
+   "error": "",
+   "message": "[상황]\n작은 카페를 열었습니다. 상표를 등록하면 권리가 몇 년 동안 유지되나요?\n\n[대표 전문가] 변리사\n[함께 찾아갈 수 있는 곳] 없음\n[맡은 질문] 카페 상표권의 존속기간과 갱신 가능 여부\n[지시] 대한민국 상표 등록을 전제로, 등록상표권의 최초 존속기간이 언제부터 언제까지인지, 갱신등록으로 계속 유지할 수 있는지, 갱신 신청 가능 기간·필요 절차·수수료와 갱신을 놓쳤을 때의 구제 가능 여부를 확인한다. 카페의 상호·로고·서비스표 중 무엇을 등록했는지에 따른 적용도 함께 확인한다.\n[다른 담당이 맡은 질문] 없음\n\n[다시 맡은 이유]\n- '상표법 시행규칙 등 상표등록 관련 수수료 규정' 항목에 조 번호가 없다. article 에 '제3조'처럼 적는다\n\n[앞서 낸 결과]\n{'question': '대한민국에서 카페의 등록상표권은 최초에 얼마나 유지되고, 갱신으로 계속 유지할 수 있는지', 'expert': '변리사', 'answer': '등록상표권은 설정등록일(실제로 등록원부에 등록된 날)부터 10년간 유지되고, 만료 전 1년부터 신청하여 10년씩 계속 갱신할 수 있습니다. 기간을 놓쳐도 만료 후 6개월 안에는 추가 갱신이 가능하지만, 그마저 지나면 권리가 소멸하므로 등록번호별 만료일을 미리 확인하는 것이 좋습니다.', 'laws': [{'name': '상표법', 'article': '제2조', 'gist': '카페 이름이나 로고처럼 상품 또는 서비스의 출처를 나타내는 표장은 상표가 될 수 있습니다. 카페 영업에 관한 표장을 등록했다면, 현재 법상 서비스 제공과 관련된 물건도 ‘상품’ 범위에 포함되어 상표법이 적용됩니다.', 'url': 'https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR'}, {'name': '상표법', 'article': '제83조', 'gist': '상표권은 설정등록이 있는 날부터 10년입니다. 존속기간갱신등록신청으로 10년씩 갱신할 수 있습니다. 다만 등록료를 분할납부한 경우 2회차 등록료를 기한 내 내지 않으면 설정등록일 또는 갱신등록일부터 5년이 지난 때 권리가 소멸할 수 있습니다.', 'url': 'http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202'}, {'name': '상표법', 'article': '제84조·제85조', 'gist': '갱신하려면 상표권자가 등록번호, 권리자 정보, 지정상품·상품류 등을 적은 존속기간갱신등록신청서를 제출해야 합니다. 신청은 만료 전 1년 이내에 할 수 있고, 놓친 경우 만료 후 6개월 안에 추가 신청할 수 있으며, 적법하게 신청하면 원래 존속기간이 끝나는 날의 다음 날부터 갱신 효력이 생깁니다.', 'url': 'https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR'}, {'name': '상표법 시행규칙 등 상표등록 관련 수수료 규정', 'article': '상표권 존속기간갱신등록료', 'gist': '통상 갱신기간(만료 전 1년)에는 1상품류당 30만원과 지정상품 10개 초과분의 가산금이 필요합니다. 만료 후 6개월의 추가 신청기간에는 1상품류당 33만원과 가산금이 필요하며, 분할납부를 선택할 수 있으나 2회차를 기한 내 내지 않으면 권리가 소멸할 수 있습니다.', 'url': 'https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200209'}], 'cases': [{'summary': '대법원은 존속기간 갱신등록은 새로운 상표권을 만드는 것이 아니라, 기존 상표권자와 지정상품의 동일성을 유지한 채 존속기간만 연장하는 제도라고 보았습니다. 구 상표법이 적용된 사건이므로 현재의 신청기한·수수료를 직접 판단한 사례는 아니지만, 갱신의 기본 성격을 설명하는 데 참고할 수 있습니다.', 'url': 'https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718'}], 'prepare': ['상표등록원부 또는 특허로에서 각 등록번호의 ‘설정등록일’, ‘존속기간(예정) 만료일’, 지정상품·상품류를 확인합니다.', '갱신할 등록번호별로 존속기간갱신등록신청서를 제출하고 등록료를 납부합니다. 전자신청인지 서면신청인지, 전액납부인지 분할납부인지도 정합니다.', '카페 간판의 이름·로고와 커피 원두·굿즈 등에 쓰는 표장이 각각 따로 등록되어 있다면, 각 등록번호와 지정상품류마다 갱신 여부 및 수수료를 따로 확인합니다.', '만료 전 1년 이내에 신청하는 것을 원칙으로 하고, 이미 만료됐다면 만료 후 6개월 안인지 즉시 확인합니다.'], 'missing': '카페가 실제로 등록한 것이 글자 상표인지 로고 상표인지, 카페업 서비스류인지 커피·원두 등 상품류인지와 등록번호가 제시되지 않아 개별 만료일과 총 갱신수수료는 확인하지 못했습니다. 사업자등록이나 상호등기만 한 경우에는 등록상표권의 갱신 문제가 아니므로, 실제 상표등록 여부를 별도로 확인해야 합니다.'}\n문제가 된 부분만 고친다.",
+   "tokens": 41331,
+   "started": 1798611082.268761,
+   "ended": 1798611110.758852
+  }
+ ],
+ "usage": [
+  {
+   "node": "기획",
+   "tokens": 1179,
+   "started": 1798611041.3758194,
+   "ended": 1798611047.8281262
+  },
+  {
+   "node": "종합",
+   "tokens": 1707,
+   "started": 1798611110.7603579,
+   "ended": 1798611114.1303506
+  }
+ ],
+ "report": "# 상표권 유지 기간\n\n상표 등록·갱신은 변리사에게 상담받는 것이 좋습니다. 등록상표권은 설정등록일부터 10년이고, 만료 전 1년부터 10년씩 갱신할 수 있으므로 먼저 등록번호별 만료일을 확인하세요. 만료 뒤에도 6개월 안에는 추가 갱신이 가능하지만, 그 기간도 지나면 권리가 소멸할 수 있습니다. 글자·로고 상표인지, 카페업·원두·굿즈 중 어느 상품류에 등록됐는지와 등록번호가 없어 개별 만료일과 총 갱신수수료는 확인되지 않았습니다.\n\n## 대한민국에서 카페의 등록상표권은 최초에 얼마나 유지되고, 갱신으로 계속 유지할 수 있는지\n\n등록상표권은 설정등록일(실제로 등록원부에 등록된 날)부터 10년간 유지되고, 만료 전 1년부터 신청하여 10년씩 계속 갱신할 수 있습니다. 기간을 놓쳐도 만료 후 6개월 안에는 추가 갱신이 가능하지만, 그마저 지나면 권리가 소멸하므로 등록번호별 만료일을 미리 확인하는 것이 좋습니다.\n\n**찾아갈 전문가:** 변리사\n\n### 법 조항\n\n- **상표법 제2조**: 카페 이름이나 로고처럼 상품 또는 서비스의 출처를 나타내는 표장은 상표가 될 수 있습니다. 카페 영업에 관한 표장을 등록했다면, 현재 법상 서비스 제공과 관련된 물건도 ‘상품’ 범위에 포함되어 상표법이 적용됩니다. ([출처](https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR))\n- **상표법 제83조**: 상표권은 설정등록이 있는 날부터 10년입니다. 존속기간갱신등록신청으로 10년씩 갱신할 수 있습니다. 다만 등록료를 분할납부한 경우 2회차 등록료를 기한 내 내지 않으면 설정등록일 또는 갱신등록일부터 5년이 지난 때 권리가 소멸할 수 있습니다. ([출처](http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202))\n- **상표법 제84조·제85조**: 갱신하려면 상표권자가 등록번호, 권리자 정보, 지정상품·상품류 등을 적은 존속기간갱신등록신청서를 제출해야 합니다. 신청은 만료 전 1년 이내에 할 수 있고, 놓친 경우 만료 후 6개월 안에 추가 신청할 수 있으며, 적법하게 신청하면 원래 존속기간이 끝나는 날의 다음 날부터 갱신 효력이 생깁니다. ([출처](https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR))\n- **특허료 등의 징수규칙 제8조제7항제3호 및 별표 2 제3호**: 존속기간갱신등록료는 갱신신청 기간 안에 내야 하고, 분할납부를 택하면 2회차 등록료는 갱신등록일부터 5년 안에 내야 합니다. 통상 갱신기간에는 1상품류당 30만원, 만료 후 6개월의 추가 신청기간에는 1상품류당 33만원이며, 지정상품이 10개를 넘으면 초과분 가산금이 붙습니다. ([출처](https://www.law.go.kr/lsBdyPrint.do?chrClsCd=010202&efYd=20260227&joNo=0008%3A00&lsiSeq=283819))\n\n### 실제 사례\n\n- 대법원은 존속기간 갱신등록은 새로운 상표권을 만드는 것이 아니라, 기존 상표권자와 지정상품의 동일성을 유지한 채 존속기간만 연장하는 제도라고 보았습니다. 구 상표법이 적용된 사건이므로 현재의 신청기한·수수료를 직접 판단한 사례는 아니지만, 갱신의 기본 성격을 설명하는 데 참고할 수 있습니다. ([출처](https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718))\n\n### 준비물과 기한\n\n- 상표등록원부 또는 특허로에서 각 등록번호의 ‘설정등록일’, ‘존속기간(예정) 만료일’, 지정상품·상품류를 확인합니다.\n- 갱신할 등록번호별로 존속기간갱신등록신청서를 제출하고 등록료를 납부합니다. 전자신청인지 서면신청인지, 전액납부인지 분할납부인지도 정합니다.\n- 카페 간판의 이름·로고와 커피 원두·굿즈 등에 쓰는 표장이 각각 따로 등록되어 있다면, 각 등록번호와 지정상품류마다 갱신 여부 및 수수료를 따로 확인합니다.\n- 만료 전 1년 이내에 신청하는 것을 원칙으로 하고, 이미 만료됐다면 만료 후 6개월 안인지 즉시 확인합니다.\n\n### 찾지 못한 점\n\n카페가 실제로 등록한 것이 글자 상표인지 로고 상표인지, 카페업 서비스류인지 커피·원두 등 상품류인지와 등록번호가 제시되지 않아 개별 만료일과 총 갱신수수료는 확인하지 못했습니다. 사업자등록이나 상호등기만 한 경우에는 등록상표권의 갱신 문제가 아니므로, 실제 상표등록 여부를 별도로 확인해야 합니다.\n\n> 이 자료는 상담 전에 보는 참고용 정리이며 법률 자문이 아닙니다. 결정하기 전에 출처를 확인하고 전문가와 상담하세요.\n\n## 해결하지 못한 문제\n\n- 카페 상표권의 존속기간과 갱신 가능 여부: 도구에서 받은 적 없는 주소가 있다: http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718",
+ "warnings": [],
+ "log": [
+  "1. 기획: 과제 1개",
+  "     0. 카페 상표권의 존속기간과 갱신 가능 여부",
+  "   2. 워커 <카페 상표권의 존속기간과 갱신 가능 > 1번째: 도구 4번",
+  "3. 점검: 과제 1개를 다시 맡김",
+  "     0. '상표법 시행규칙 등 상표등록 관련 수수료 규정' 항목에 조 번호가 없다. article 에 '제3조'처럼 적는다",
+  "   2. 워커 <카페 상표권의 존속기간과 갱신 가능 > 2번째: 도구 3번",
+  "3. 점검: 상한에 닿아 문제 1건을 남기고 종합으로",
+  "     0. 도구에서 받은 적 없는 주소가 있다: http://www.law.go.kr/lsLawLinkInfo.do?lsJoLnkSeq=1000692455&chrClsCd=010202, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0084&lsiSeq=279819&urlMode=lsScJoRltInfoR, https://www.law.go.kr/LSW/precInfoP.do?precSeq=83718",
+  "4. 종합: 결과 1개, 확인이 필요한 값 0개"
+ ]
+}

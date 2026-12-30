@@ -1,0 +1,182 @@
+[
+ {
+  "input": "C",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 76988,
+   "걸린 시간(초)": 72.8,
+   "도구 호출": 7,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 4,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-151154-131386-C-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 32548,
+   "걸린 시간(초)": 39.1,
+   "도구 호출": 3,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 4,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-151233-281192-C-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "A",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 185173,
+   "걸린 시간(초)": 81.3,
+   "도구 호출": 20,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 14,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-151410-576453-A-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 87355,
+   "걸린 시간(초)": 57.0,
+   "도구 호출": 14,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 7,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-151507-631967-A-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "A",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 150625,
+   "걸린 시간(초)": 88.6,
+   "도구 호출": 19,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 1,
+   "근거를 갖춘 법 조항 수": 9,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-151636-238657-A-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 149289,
+   "걸린 시간(초)": 77.6,
+   "도구 호출": 18,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 2,
+   "근거를 갖춘 법 조항 수": 8,
+   "질문끼리 겹친 조항 수": 1
+  },
+  "single_file": "output/runs/20261230-151753-826238-A-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "B",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 159407,
+   "걸린 시간(초)": 89.8,
+   "도구 호출": 17,
+   "점검에 걸린 과제": 1,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 7,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-151925-964840-B-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 53145,
+   "걸린 시간(초)": 61.6,
+   "도구 호출": 8,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 1,
+   "근거를 갖춘 법 조항 수": 9,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-152027-608308-B-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "B",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 195116,
+   "걸린 시간(초)": 140.1,
+   "도구 호출": 25,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 15,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-152247-761841-B-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 65190,
+   "걸린 시간(초)": 64.5,
+   "도구 호출": 12,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 9,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-152352-299365-B-single.md",
+  "single_error": ""
+ },
+ {
+  "input": "C",
+  "models": {
+   "LEAD_MODEL": "gpt-5.6-terra",
+   "WORKER_MODEL": "gpt-5.6-terra",
+   "SINGLE_MODEL": "gpt-5.6-terra"
+  },
+  "team": {
+   "토큰 합계": 37529,
+   "걸린 시간(초)": 41.3,
+   "도구 호출": 4,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 4,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "team_file": "output/runs/20261230-152436-065565-C-team.md",
+  "team_failed": 0,
+  "single": {
+   "토큰 합계": 19690,
+   "걸린 시간(초)": 19.7,
+   "도구 호출": 2,
+   "점검에 걸린 과제": 0,
+   "받은 적 없는 주소": 0,
+   "근거를 갖춘 법 조항 수": 3,
+   "질문끼리 겹친 조항 수": 0
+  },
+  "single_file": "output/runs/20261230-152455-757038-C-single.md",
+  "single_error": ""
+ }
+]
