@@ -51,13 +51,10 @@ class Meter:
         return {"node": node, "tokens": self.tokens, "started": self.started, "ended": self.ended}
 
 
-# TODO(학습) 4-2: 다시 맡기면 같은 과제의 기록이 두 개가 된다. 종합에는 무엇을 넘겨야 할까?
-#   입력: records 는 워커 기록 전체다. 기록마다 "idx"(과제 번호), "attempt"(몇 번째), "result", "error" 가 있다.
-#   기대: {과제 번호: 기록}. 실패하지 않은(result 가 있는) 기록 가운데 attempt 가 가장 큰 것 하나씩.
-#   힌트: attempt 순으로 정렬한 뒤 dict 에 차례로 넣으면 뒤에 온 것이 앞의 것을 대신한다.
 def latest(records: list) -> dict:
-    """과제마다 종합에 쓸 기록 하나를 고른다. 처음 기록도 records 에는 그대로 남아 있다."""
-    return {r["idx"]: r for r in records if r["attempt"] == 1 and r["result"]}
+    """과제마다 종합에 쓸 기록 하나를 고른다: 실패하지 않은 기록 가운데 가장 나중 것. 처음 기록도 records 에는 그대로 남아 있다."""
+    good = sorted((r for r in records if r["result"]), key=lambda r: r["attempt"])
+    return {r["idx"]: r for r in good}   # 뒤에 온 것이 앞의 것을 대신한다
 
 
 def has_quote(text: str, quote: str) -> bool:

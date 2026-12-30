@@ -98,14 +98,14 @@ def check(inp: dict, results: dict) -> dict:
     for i, r in results.items():
         why = []
         if not r["laws"]:
-            why.append("근거가 되는 법 조항이 하나도 없다")
+            why.append("근거가 되는 법 조항이 하나도 없다. 법 이름, 조 번호, 출처 주소를 갖춘 조항을 하나 이상 찾아 넣는다")
         for law in r["laws"]:
             if not ARTICLE_RE.search(law["article"]):
-                why.append(f"'{law['name']}'이 몇 조인지 적지 않았다")
+                why.append(f"'{law['name']}' 항목에 조 번호가 없다. article 에 '제3조'처럼 적는다")
         if any(not x["url"].strip() for x in r["laws"] + r["cases"]):
-            why.append("출처 주소가 빈 법 조항이나 사례가 있다")
+            why.append("출처 주소가 빈 법 조항이나 사례가 있다. 검색 결과의 주소를 넣고, 없으면 그 항목을 뺀다")
         if not r["cases"] and not r["missing"].strip():
-            why.append("실제 사례가 없는데 찾지 못했다고 밝히지 않았다. missing 에 적는다")
+            why.append("실제 사례가 없는데 찾지 못했다고 밝히지 않았다. 사례를 하나 이상 찾거나, 찾지 못했다고 missing 에 적는다")
         if why:
             problems[i] = why
     return problems

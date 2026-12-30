@@ -6,6 +6,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
 from config import CFG, answer_format, lead, topic, worker_model
+from review import review, synthesize
 from state import Meter, TeamState, find_urls, latest
 
 
@@ -84,16 +85,6 @@ def worker(state: dict) -> dict:
               "message": message, "tokens": m.tokens, "started": m.started, "ended": m.ended}
     note = f"실패 ({error[:60]})" if error else f"도구 {sum(out['calls'].values())}번"
     return {"records": [record], "log": [f"   2. 워커 <{record['title'][:20]}> {state['attempt']}번째: {note}"]}
-
-
-# ── 3, 4. 점검과 종합 (빈 노드) - 4단계에서 이 두 함수를 지우고 from review import review, synthesize 를 넣는다 ──
-def review(state: TeamState) -> dict:
-    return {"todo": [], "problems": {}, "log": [f"3. 점검: 기록 {len(state['records'])}개 (빈 노드)"]}
-
-
-def synthesize(state: TeamState) -> dict:
-    results = [r["result"] for _, r in sorted(latest(state["records"]).items())]
-    return {"report": topic().render(state["input"], results), "log": ["4. 종합: 이어 붙이기만 함 (빈 노드)"]}
 
 
 # ── 연결 ────────────────────────────────────────────────
