@@ -50,6 +50,8 @@ python -m venv .venv
 .venv\Scripts\python -m streamlit run app.py
 ```
 
+데모 화면 주소는 **http://localhost:8501** 입니다. 위 명령을 실행한 컴퓨터에서만 열립니다.
+
 키가 없어도 데모 화면의 ‘저장된 실행 보기’에서 실제로 돌린 결과를 볼 수 있습니다.
 
 ## 파일
